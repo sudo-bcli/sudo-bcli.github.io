@@ -1,0 +1,114 @@
+settings:
+  content:
+    merge: true
+
+media:
+  label: 图片、音频与论文
+  input: public/media
+  output: /media
+
+components:
+  link:
+    type: string
+    pattern:
+      regex: '^https://[^/\s]\S*$'
+      message: 请填写以 https:// 开头的完整链接。
+
+content:
+  - name: portfolio
+    label: 个人主页
+    type: file
+    path: src/data/content.json
+    fields:
+      - name: profile
+        label: 个人资料
+        type: object
+        required: true
+        fields:
+          - { name: name, label: 显示名称, type: string, required: true }
+          - { name: handle, label: 用户名, type: string, required: true }
+          - { name: github, label: GitHub 主页链接, component: link, required: true }
+          - name: contact
+            label: 联系链接
+            type: string
+            required: true
+            pattern:
+              regex: '^(https://[^/\s]\S*|mailto:[^@\s]+@[^@\s]+)$'
+              message: 请填写 https:// 网页链接或 mailto 邮件链接。
+          - { name: tagline, label: 首页短句, type: string, required: true }
+          - { name: taglineEn, label: 首页短句（英文）, type: string }
+          - { name: bio, label: 自我介绍, type: text, required: true }
+          - { name: bioEn, label: 自我介绍（英文）, type: text }
+
+      - name: works
+        label: 作品
+        description: 拖动作品可调整展示顺序。英文内容留空时显示中文。
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        fields:
+          - { name: title, label: 作品名, type: string, required: true }
+          - name: id
+            label: 作品标识
+            type: string
+            required: true
+            description: 用作作品链接的一部分。每件作品单独命名，例如 cat-street，发布后请保留原标识。
+            pattern:
+              regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+              message: 请使用小写英文字母或数字，单词之间可用短横线。
+          - name: type
+            label: 分类
+            type: select
+            required: true
+            options:
+              values:
+                - { value: software, label: 软件 }
+                - { value: music, label: 音乐 }
+                - { value: game, label: 游戏 }
+          - { name: summary, label: 卡片简介, type: string, required: true }
+          - { name: summaryEn, label: 卡片简介（英文）, type: string }
+          - { name: description, label: 详细介绍, type: text, required: true }
+          - { name: descriptionEn, label: 详细介绍（英文）, type: text }
+          - { name: cover, label: 封面, type: image, required: true }
+          - { name: image, label: 详情截图, type: image }
+          - { name: artist, label: 音乐署名, type: string, description: 只填名字，播放器会自动加上 by。 }
+          - name: audio
+            label: 试听音频
+            type: file
+            description: 建议上传 MP3，以便在不同浏览器中播放。
+            options:
+              categories: [audio]
+          - name: audio8bit
+            label: 8-bit 试听音频
+            type: file
+            description: 可选。请同时提供时间轴一致的钢琴版试听音频，以便切换时保留进度。
+            options:
+              categories: [audio]
+          - { name: repo, label: 代码仓库链接, component: link }
+          - { name: docs, label: 项目文档链接, component: link }
+          - { name: url, label: 项目、试听或试玩链接, component: link }
+          - { name: tags, label: 标签, type: string, list: true }
+
+      - name: papers
+        label: 论文
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{year} · {title}"
+        fields:
+          - { name: title, label: 标题, type: string, required: true }
+          - { name: authors, label: 作者（按署名顺序）, type: string, required: true }
+          - { name: venue, label: 期刊、会议或预印本平台, type: string, required: true }
+          - { name: year, label: 年份, type: string, required: true }
+          - { name: url, label: 论文主页或 DOI 链接, component: link, required: true }
+          - { name: abstract, label: 摘要, type: text }
+          - { name: abstractEn, label: 摘要（英文）, type: text }
+          - name: pdf
+            label: 论文 PDF
+            type: file
+            options:
+              extensions: [pdf]
+          - { name: code, label: 代码链接, component: link }

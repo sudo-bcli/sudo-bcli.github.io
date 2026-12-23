@@ -13,10 +13,4 @@ export const posts: Post[] = [
     date: '2026-04-13',
     summary: 'The first post on this blog. Just getting started.',
   },
-  {
-    slug: 'vite-react-github-pages',
-    title: 'Deploy Vite + React to GitHub Pages',
-    date: '2026-04-13',
-    summary: 'How I set up this blog using Vite, React, and GitHub Actions.',
-  },
 ]

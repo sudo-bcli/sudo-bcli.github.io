@@ -1,27 +1,21 @@
-export default function About() {
-  return (
-    <div>
-      <h1 className="text-3xl font-bold mb-6">About</h1>
-      <p className="text-gray-500 leading-relaxed mb-4">
-        Hi, I'm sudo-bcli. I'm a developer interested in systems, tooling, and the web.
-      </p>
-      <p className="text-gray-500 leading-relaxed mb-8">
-        This blog is where I write about things I learn and build.
-      </p>
+import { MessageCircle, ArrowUpRight } from 'lucide-react'
+import { profile, useText } from '../data/site'
+import { GitHub } from '../components/Icons'
 
-      <h2 className="text-lg font-semibold mb-3">Links</h2>
-      <ul className="list-disc pl-5 space-y-1">
-        <li>
-          <a
-            href="https://github.com/sudo-bcli"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:underline"
-          >
-            GitHub
-          </a>
-        </li>
-      </ul>
-    </div>
+export default function About() {
+  const t = useText()
+  return (
+    <article className="prose">
+      <div className="portrait" role="img" aria-label={t('眺望城市的小猫', 'Cat overlooking the city')} />
+      <span className="kicker">{t('关于我', 'About me')} / @{profile.handle}</span>
+      <h1>{profile.name}</h1>
+      <p>{t(profile.bio, profile.bioEn)}</p>
+      <div className="actions">
+        <a className="button solid" href={profile.contact} target="_blank" rel="noreferrer">
+          <MessageCircle size={17} />{t('给我留言', 'Get in touch')}<ArrowUpRight size={16} />
+        </a>
+        <a className="button" href={profile.github} target="_blank" rel="noreferrer"><GitHub /> GitHub</a>
+      </div>
+    </article>
   )
 }

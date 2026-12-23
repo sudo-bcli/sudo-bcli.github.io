@@ -1,73 +1,41 @@
-# React + TypeScript + Vite
+# Benjamin Lee · sudo-bcli
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+中英文个人主页，使用 React、TypeScript 和 Vite 构建。网站源码在 `source`，`main` 保存 GitHub Pages 的发布文件。
 
-Currently, two official plugins are available:
+## 在线编辑
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+打开页脚的「编辑本站」，任选一种方式。
 
-## React Compiler
+- **中文表单**　用 GitHub 登录 [Pages CMS](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/portfolio)。首次使用按[官方指引](https://pagescms.org/docs/quick-start/)安装 GitHub App，可仅授权 `sudo-bcli.github.io`。选中 `source` 分支，打开「个人主页」，修改个人资料、作品或论文后保存。表单配置保存在 [.pages.yml](.pages.yml)。
+- **GitHub 网页编辑**　用有写权限的账号直接[修改 content.json](https://github.com/sudo-bcli/sudo-bcli.github.io/edit/source/src/data/content.json)，不需要额外授权。新增文件时先上传到 [public/media](https://github.com/sudo-bcli/sudo-bcli.github.io/tree/source/public/media)，再填对应路径。
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+保存到 `source` 会触发原有的[发布工作流](.github/workflows/deploy.yml)。在 [Actions](https://github.com/sudo-bcli/sudo-bcli.github.io/actions) 查看构建和部署结果，再到[主页](https://sudo-bcli.github.io/)检查改动。发布会覆盖 `main` 的构建产物，请勿在那里手改内容。网站和仓库均公开，请只上传可以公开的文件。
 
-## Expanding the ESLint configuration
+## 内容怎么填
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+[内容文件](src/data/content.json)里的英文补充字段以 `En` 结尾，留空时显示中文。文字支持分段，表单中直接换行，JSON 中用 `\n\n`。图片、音频和 PDF 可用完整 HTTPS 地址，或用 `/media/文件名` 引用仓库中的文件。
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- `profile` 管理名字、账号、首页短句、自我介绍、GitHub 和留言链接。
+- `works` 数组决定展示顺序。每件作品的 `type` 选择 `software`、`music` 或 `game`。`id` 使用小写英文字母、数字和短横线，发布后尽量不要修改，避免旧链接失效。
+- `cover` 为卡片封面，建议宽高比 16∶9。`image` 是详情页的真实截图，省略时显示封面。首页播放器选取第一首有 `audio` 的音乐，曲名后显示 `artist` 署名。单一音源会显示首个标签。`artist` 只填写名字，例如 `bcli`，留空时隐藏署名。没有音频时播放器自动隐藏。只收录本人确认可公开展示的曲目和署名。
+- 如果钢琴曲另有时间轴相同的 8-bit 版，填写 `audio8bit` 即可启用切换。首页、音乐列表和详情页默认选钢琴。切换会保留播放位置，不会自动开始播放暂停中的曲子。
+- `summary` 用一句话说清作品，`description` 可写玩法、用途或创作背景。`url` 指向试玩、下载或产品页，`repo` 指向源码。`docs` 是可选的项目文档网址。各项目的 GitHub Pages 上线并确认可访问后，填入完整 HTTPS 地址即可显示「项目文档」按钮，原有下载、试玩和源码入口会保留。
+- `papers` 现在为空。每篇填写 `title`、`authors`、`venue`、`year`（文本）和 `url`（论文页面或 DOI 链接）。可选填 `abstract`、`abstractEn`、`pdf` 和 `code`。按希望展示的顺序排列。
+- 博客文章保存在 [src/data/posts.ts](src/data/posts.ts)。新增博客地址时也应更新 [静态入口](scripts/pages.mjs)。
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 本地开发
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+使用 Node.js 22.12+ 和 npm，在项目目录运行以下命令。
+
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+`npm run lint` 检查代码。`npm run build` 校验内容、检查类型并为各页面生成静态入口，方便在 GitHub Pages 直接打开详情链接。`npm run preview` 在本地查看构建结果。若校验失败，查看输出中的字段和文件名，修正后重新构建。
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 素材
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+《夕阳》是从两段弹唱录音整理的钢琴小样，钢琴和 8-bit 两版都来自 bcli 修订的 MuseScore 乐谱。《海洋》和《探索小行星带》是用 GarageBand 制作的游戏配乐，试听版调整了响度和结尾淡出。音乐列表按 `works` 中的顺序显示，点击播放另一首会暂停正在播放的曲目。
+
+NewsRat 的封面和菜单截图取自 [NewsRat 项目站](https://sudo-bcli.github.io/news-rat/)，Ref Raven 的界面截图取自 [Ref Raven 项目站](https://sudo-bcli.github.io/ref-raven/)。首页夜景和其余作品封面是为本站生成的像素插画。游戏详情使用 [Cat Street 原始截图](https://github.com/sudo-bcli/cat_street/blob/main/docs/screenshots/street.png)。字体 Jersey 10 和 Lucide 图标的授权文件随[网站](public/licenses.txt)一起发布。
