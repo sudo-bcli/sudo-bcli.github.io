@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, BookOpen, Gamepad2 } from 'lucide-react'
 import Gallery from '../components/Gallery'
 import { CategoryIcon, GitHub, Sparkles } from '../components/Icons'
 import Player from '../components/Player'
+import MusicStage from '../components/MusicStage'
 import { labels, useText, works, type Category, type Work } from '../data/site'
 
 export function NotFound() {
@@ -15,16 +16,21 @@ export function NotFound() {
 function Project({ work }: { work: Work }) {
   const t = useText()
   const title = t(work.title, work.titleEn)
-  const { type, tags, description, descriptionEn, cover, image, audio, repo, docs, url } = work
+  const { type, description, descriptionEn, cover, image, repo, docs, url } = work
+  const music = type === 'music'
+  const tags = work.audio8bit ? work.tags?.filter(tag => tag !== 'Piano' && tag !== '8-bit') : work.tags
   return (
-    <article className="project">
-      <div>
-        <span className="kicker"><CategoryIcon type={type} />{t(...labels[type])}</span>
-        <h1>{title}</h1>
-        {work.artist && <p className="artist">by {work.artist}</p>}
+    <article className={music ? 'project music-detail' : 'project'}>
+      {music && <MusicStage key={work.id} track={work} />}
+      <div className={music ? 'wrap music-description' : undefined}>
+        {!music && <>
+          <span className="kicker"><CategoryIcon type={type} />{t(...labels[type])}</span>
+          <h1>{title}</h1>
+          {work.artist && <p className="artist">by {work.artist}</p>}
+        </>}
         {!!tags?.length && <ul className="tags">{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
         <p>{t(description, descriptionEn)}</p>
-        {audio && <Player key={audio} track={work} />}
+        {!music && work.audio && <Player key={work.audio} track={work} />}
         <div className="actions">
           {url && <a className="button solid" href={url} target="_blank" rel="noreferrer">
             {type === 'game' && <Gamepad2 size={18} />}
@@ -38,7 +44,7 @@ function Project({ work }: { work: Work }) {
             <GitHub />{t('查看源码', 'View source')}<ArrowUpRight size={17} /></a>}
         </div>
       </div>
-      <img className="feature-image" src={image || cover} alt={image ? title + t(' 截图', ' screenshot') : ''} />
+      {!music && <img className="feature-image" src={image || cover} alt={image ? title + t(' 截图', ' screenshot') : ''} />}
     </article>
   )
 }
