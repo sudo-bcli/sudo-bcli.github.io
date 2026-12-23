@@ -74,7 +74,7 @@ content:
           - { name: descriptionEn, label: 详细介绍（英文）, type: text }
           - { name: cover, label: 封面, type: image, required: true }
           - { name: image, label: 详情截图, type: image }
-          - { name: artist, label: 音乐署名, type: string, description: 只填名字，播放器会自动加上 by。 }
+          - { name: artist, label: 音乐署名, type: string, description: 音乐作品留空时默认署名为 bcli，播放器会自动加上 by。 }
           - name: audio
             label: 试听音频
             type: file

@@ -47,7 +47,9 @@ type Profile = {
 // Field types and media paths are checked before every production build.
 const data = content as { profile: Profile; works?: Work[]; papers?: Paper[] }
 export const profile = data.profile
-export const works = data.works ?? []
+export const works = (data.works ?? []).map(work =>
+  work.type === 'music' && !work.artist?.trim() ? { ...work, artist: 'bcli' } : work,
+)
 export const papers = data.papers ?? []
 
 export const Language = createContext({ english: false, toggle: () => {} })
