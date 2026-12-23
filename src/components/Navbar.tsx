@@ -18,7 +18,7 @@ export default function Navbar() {
     }} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) close() }}>
       <div className="wrap bar">
         <Link to="/" className="brand" onClick={close}>
-          <img src="/favicon.svg" alt="" width="34" height="32" />{profile.handle}
+          <img src="/favicon.svg?v=xiaobai" alt="" width="34" height="32" />{profile.handle}
         </Link>
         <nav id="navigation" aria-label={t('主导航', 'Main navigation')} onClick={close}>
           <NavLink to="/" end>{t('首页', 'Home')}</NavLink>
