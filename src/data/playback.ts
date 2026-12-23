@@ -29,10 +29,10 @@ export function usePlayback() {
 }
 
 // Corresponding seconds at each tempo change, the final chord and the end.
-// Sunset's piano stays at 85 BPM while the original 8-bit arrangement slows down.
+// Sunset's piano stays at 70 BPM while the original 8-bit arrangement slows down.
 const sunsetCues = [
-  [0, 0], [47.294, 61.846], [68.471, 87.933], [71.294, 91.683],
-  [72.706, 93.683], [73.412, 94.794], [74.118, 96.019], [78, 101.47],
+  [0, 0], [57.429, 61.846], [83.143, 87.933], [86.571, 91.683],
+  [88.286, 93.683], [89.143, 94.794], [90, 96.019], [94.13, 101.467],
 ]
 
 export function mixPosition(id: string, seconds: number, toChip: boolean) {

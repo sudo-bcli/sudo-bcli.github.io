@@ -37,6 +37,6 @@ npm run dev
 
 ## 素材
 
-《夕阳》是从两段弹唱录音整理的钢琴小样，新版钢琴由 bcli 在 Mixcraft 8 Home Studio 中重新编辑，8-bit 版沿用之前的 MuseScore 编曲。两版速度不同，播放器按 src/data/playback.ts 里的 sunsetCues 对齐乐句，更换录音时请核对时间点。《城堡》和《花》也是 bcli 的钢琴作品。三首钢琴试听版都从 OGG 转成 MP3，只做了整体增益调整。《海洋》和《探索小行星带》是用 GarageBand 制作的游戏配乐，试听版调整了响度和结尾淡出。音乐列表按 `works` 中的顺序显示，点击播放另一首会暂停正在播放的曲目。
+《夕阳》是从两段弹唱录音整理的钢琴小样，新版钢琴由 bcli 在 Mixcraft 8 Home Studio 中重新编辑为 70 BPM，8-bit 版沿用之前的 MuseScore 编曲。两版速度不同，播放器按 src/data/playback.ts 里的 sunsetCues 对齐乐句，更换录音时请核对时间点。《冒险启程》和《花》也是 bcli 的钢琴作品。三首钢琴试听版都从 OGG 转成 MP3，只做了整体增益调整。《海洋》和《探索小行星带》是用 GarageBand 制作的游戏配乐，试听版调整了响度和结尾淡出。音乐列表按 `works` 中的顺序显示，点击播放另一首会暂停正在播放的曲目。
 
 NewsRat 的封面和菜单截图取自 [NewsRat 项目站](https://sudo-bcli.github.io/news-rat/)，Ref Raven 的界面截图取自 [Ref Raven 项目站](https://sudo-bcli.github.io/ref-raven/)。首页夜景和其余作品封面是为本站生成的像素插画。游戏详情使用 [Cat Street 原始截图](https://github.com/sudo-bcli/cat_street/blob/main/docs/screenshots/street.png)。字体 Jersey 10 和 Lucide 图标的授权文件随[网站](public/licenses.txt)一起发布。
