@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
-import { Playback, initialTrack, mixPosition, type TrackState } from '../data/playback'
+import { Playback, initialTrack, type TrackState } from '../data/playback'
 import { works, type Work } from '../data/site'
 
 const recordings = works.filter(track => track.audio)
@@ -51,7 +51,7 @@ export default function PlaybackProvider({ children }: { children: ReactNode }) 
     if ((tracks[id] ?? initialTrack).chip === chip) return
     const audio = media.current.get(id)!
     const resume = !audio.paused
-    const position = mixPosition(id, audio.currentTime, chip)
+    const position = audio.currentTime
     // Update the source within the click so mobile browsers can resume on the same gesture.
     flushSync(() => update(id, { chip, error: false }))
     if (position > 0) {
