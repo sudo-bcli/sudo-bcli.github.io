@@ -236,6 +236,14 @@ nav a.active::after { content: ''; position: absolute; height: 3px; width: 20px;
 .track-name { color: #fff; font-size: 14px; font-weight: 600; }
 .track-credit { color: #e9e5f8; font-size: 13px; font-weight: 400; white-space: nowrap; }
 .mini .track-credit { margin-left: -5px; }
+@media (min-width: 1001px) {
+  .mini .play-icon { width: 34px; height: 34px; }
+  .mini .play-icon > svg { width: 17px; height: 17px; }
+  .mini .track-name { font-size: 16px; }
+  .mini .track-credit { font-size: 14px; }
+  .mini .mix-switch { margin-right: 9px; }
+  .mini .mix-switch button { min-height: 31px; min-width: 55px; font-size: 13px; }
+}
 .track-source { color: #d5d4e9; }
 .track-source::before { content: '·'; margin-right: 9px; }
 .bars { display: flex; align-items: center; gap: 2px; margin-left: 5px; }
@@ -265,7 +273,7 @@ nav a.active::after { content: ''; position: absolute; height: 3px; width: 20px;
 .track-list .player { padding: 0; margin: 0; background: none; border: 0; }
 .track-list .play-icon { width: 40px; height: 40px; }
 .track-list button:hover .play-icon { background: #ffcaaf; }
-.track-list input { height: 32px; }
+.track-list input { height: 32px; min-width: 52px; }
 
 /* Work gallery */
 .collection { padding-block: 42px 68px; }
@@ -565,6 +573,17 @@ footer button { padding: 8px; border: 1px solid #fff2; border-radius: 8px; }
 .loop-toggle { width: 38px; height: 38px; justify-content: center; border-radius: 50%; }
 .loop-toggle:hover { background: #ffffff1a; }
 .loop-toggle[aria-pressed=true] { color: var(--peach); background: #ffae8629; }
+.mini .loop-toggle { margin-right: 7px; width: 31px; height: 31px; }
+.track-list .player { gap: 9px; }
+.track-list .loop-toggle { width: 32px; height: 32px; }
+@media (min-width: 761px) and (max-width: 1240px), (max-width: 480px) {
+  .track-list .player:has(.mix-switch) input { min-width: calc(100% - 134px); }
+  .track-list .player:has(.mix-switch) .loop-toggle { margin-right: auto; }
+}
+@media (max-width: 365px) {
+  .mini .bars { display: none; }
+  .mini .loop-toggle { width: 27px; margin-right: 5px; }
+}
 .music-description { max-width: 800px; padding-top: 42px; }
 .music-description .tags { margin-bottom: 18px; }
 .music-description .actions:empty { display: none; }

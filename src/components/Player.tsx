@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
+import { useEffect } from 'react'
+import { initialTrack, usePlayback } from '../data/playback'
 import { Pause, Play, Repeat } from 'lucide-react'
 import { useText, type Work } from '../data/site'
 import './PlayerNotes.css'
@@ -24,65 +24,27 @@ function PlayNotes() {
   )
 }
 
-type PlayerProps = { track: Work; compact?: boolean; showLoop?: boolean }
+type PlayerProps = { track: Work; compact?: boolean }
 
-export default function Player({ track, compact = false, showLoop = false }: PlayerProps) {
+export default function Player({ track, compact = false }: PlayerProps) {
   const t = useText()
-  const audio = useRef<HTMLAudioElement>(null)
-  const [chip, setChip] = useState(false)
-  const [playing, setPlaying] = useState(false)
-  const [loop, setLoop] = useState(false)
-  const [error, setError] = useState(false)
-  const [elapsed, setElapsed] = useState(0)
-  const [duration, setDuration] = useState(0)
+  const { active, tracks, prepare, toggle, seek, selectMix, setLoop } = usePlayback()
+  const { id } = track
+  const { chip, playing, loop, error, elapsed, duration } = tracks[id] ?? initialTrack
+  useEffect(() => {
+    if (!compact) prepare(id)
+  }, [compact, id, prepare])
+
   const title = t(track.title, track.titleEn)
   const credit = track.artist ? 'by ' + track.artist : ''
   const loopLabel = t('单曲循环', 'Loop track')
   const label = (playing ? t('暂停', 'Pause') : t('播放', 'Play')) + ' ' + title + (credit ? ' ' + credit : '')
 
-  useEffect(() => {
-    const player = audio.current!
-    return () => player.pause()
-  }, [])
-
-  function play(player: HTMLAudioElement) {
-    document.querySelectorAll<HTMLAudioElement>('.player audio').forEach(other => {
-      if (other !== player && !other.paused) other.pause()
-    })
-    setError(false)
-    if (player.error) player.load()
-    player.play().catch(e => { if (e.name !== 'AbortError') setError(true) })
-  }
-
-  function toggle() {
-    const player = audio.current!
-    if (player.paused) play(player)
-    else player.pause()
-  }
-
-  function selectMix(next: boolean) {
-    if (next === chip) return
-    const player = audio.current!
-    const resume = !player.paused
-    const position = player.currentTime
-    setError(false)
-    if (position > 0) player.preload = 'metadata'
-    // Update src in the click handler so mobile browsers can resume on the same gesture.
-    flushSync(() => setChip(next))
-    player.currentTime = position
-    if (resume) play(player)
-  }
-
   return (
-    <div className={'player' + (compact ? ' mini' : '') + (playing ? ' playing' : '')}>
-      <audio src={chip ? track.audio8bit : track.audio} ref={audio} loop={loop} preload={compact ? 'none' : 'metadata'}
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        onLoadedMetadata={e => setDuration(e.currentTarget.duration)}
-        onTimeUpdate={e => { if (!compact) setElapsed(e.currentTarget.currentTime) }}
-        onEnded={e => { e.currentTarget.currentTime = 0; setPlaying(false) }} />
-      <button type="button" className="play-toggle" aria-label={label} onClick={toggle}>
+    <div data-player={id} className={'player' + (compact ? ' mini' : '') + (playing ? ' playing' : '')}>
+      <button type="button" className="play-toggle" aria-label={label} onClick={() => toggle(track)}>
         <span className="play-icon">
-          {compact && !playing && !error && <PlayNotes />}
+          {compact && !playing && !error && (!active || active.id === id) && <PlayNotes />}
           {playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}
         </span>
         {compact && <>
@@ -96,24 +58,19 @@ export default function Player({ track, compact = false, showLoop = false }: Pla
       {!compact && <>
         <span>{clock(elapsed)}</span>
         <input type="range" aria-label={t('播放进度', 'Seek') + ' ' + title} min={0} max={duration} step="0.1"
-          aria-valuetext={clock(elapsed) + ' / ' + clock(duration)} value={elapsed} onChange={e => {
-            setElapsed(e.target.valueAsNumber)
-            audio.current!.currentTime = e.target.valueAsNumber
-          }} />
+          aria-valuetext={clock(elapsed) + ' / ' + clock(duration)} value={elapsed} onChange={e => seek(id, e.target.valueAsNumber)} />
         <span>{clock(duration)}</span>
       </>}
       {track.audio8bit && (
         <div className="mix-switch" role="group" aria-label={title + t('版本', ' version')}>
-          <button type="button" aria-pressed={chip} onClick={() => selectMix(true)}>8-bit</button>
-          <button type="button" aria-pressed={!chip} onClick={() => selectMix(false)}>{t('钢琴', 'Piano')}</button>
+          <button type="button" aria-pressed={chip} onClick={() => selectMix(track, true)}>8-bit</button>
+          <button type="button" aria-pressed={!chip} onClick={() => selectMix(track, false)}>{t('钢琴', 'Piano')}</button>
         </div>
       )}
-      {!compact && showLoop && (
-        <button type="button" className="loop-toggle" title={loopLabel} aria-label={loopLabel}
-          aria-pressed={loop} onClick={() => setLoop(value => !value)}>
-          <Repeat size={19} aria-hidden />
-        </button>
-      )}
+      <button type="button" className="loop-toggle" title={loopLabel} aria-label={loopLabel}
+        aria-pressed={loop} onClick={() => setLoop(id, !loop)}>
+        <Repeat size={compact ? 16 : 19} aria-hidden />
+      </button>
       {error && <span role="alert">{t('无法播放，点击重试', 'Unable to play. Try again.')}</span>}
     </div>
   )

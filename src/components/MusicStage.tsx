@@ -67,7 +67,7 @@ export default function MusicStage({ track }: { track: Work }) {
             <h1>{t(track.title, track.titleEn)}</h1>
             {track.artist && <p>by {track.artist}</p>}
           </div>
-          {track.audio && <Player key={track.audio} track={track} showLoop />}
+          {track.audio && <Player track={track} />}
         </div>
       </div>
     </div>

@@ -1,8 +1,10 @@
 .mini .play-icon { position: relative; }
 .play-notes {
+  --note-size: clamp(42px, 2.5vw, 54px);
+  --rise: clamp(144px, 8vw, 184px);
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 10px);
+  bottom: calc(100% + 14px);
   pointer-events: none;
   filter: drop-shadow(0 1px 1px #120728) drop-shadow(0 0 2px #261438) drop-shadow(0 0 5px #ff966899);
   transition: filter .25s;
@@ -13,43 +15,47 @@
 }
 
 .play-notes svg {
-  --bend: -17px;
-  --drift: -50px;
+  --bend: -35px;
+  --drift: -84px;
   position: absolute;
   bottom: 0;
-  width: 21px;
-  height: 21px;
+  width: var(--note-size);
+  height: var(--note-size);
   fill: #ffcca1;
   shape-rendering: crispEdges;
   animation: float-note 4.2s linear -.7s infinite;
 }
 .play-notes svg:nth-child(2) {
-  --bend: 14px;
-  --drift: 34px;
-  width: 24px;
-  height: 24px;
+  --bend: 30px;
+  --drift: 68px;
+  width: calc(var(--note-size) * 1.15);
+  height: calc(var(--note-size) * 1.15);
   fill: #fff0c5;
   animation-delay: -2.1s;
 }
 .play-notes svg:nth-child(3) {
-  --bend: -2px;
-  --drift: -12px;
+  --bend: -4px;
+  --drift: -24px;
   fill: #ffe3d1;
   animation-delay: -3.5s;
 }
 
 @keyframes float-note {
-  0% { opacity: 0; transform: translate(-50%, 0) scale(.55); }
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.68); }
   16%, 68% { opacity: 1; }
-  48% { transform: translate(calc(-50% + var(--bend)), -35px); }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--drift)), -77px) scale(.8); }
+  48% { transform: translate(calc(-50% + var(--bend)), calc(var(--rise) * -.48)); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--drift)), calc(-1 * var(--rise))) scale(.9); }
 }
 
-/* The player moves to the left edge on phones. Keep the notes above the artwork. */
-@media (max-width: 680px) {
-  .play-notes svg:first-child { --bend: -6px; --drift: 14px; }
-  .play-notes svg:nth-child(2) { --bend: 28px; --drift: 65px; }
-  .play-notes svg:nth-child(3) { --bend: 14px; --drift: 26px; }
+/* Keep the trail clear of the intro buttons and the left edge on phones. */
+@media (max-width: 1000px) {
+  .play-notes { --note-size: 32px; --rise: 108px; }
+  .play-notes svg:first-child { --bend: -7px; --drift: 10px; }
+  .play-notes svg:nth-child(2) { --bend: 43px; --drift: 89px; }
+  .play-notes svg:nth-child(3) { --bend: 16px; --drift: 42px; }
+}
+@media (min-width: 601px) and (max-width: 800px) {
+  .play-notes { left: calc(50% + (800px - 100vw) * .55); }
 }
 @media (prefers-reduced-motion: reduce) {
   .play-notes { display: none; }

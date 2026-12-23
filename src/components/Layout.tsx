@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 import { ArrowUp, PencilLine } from 'lucide-react'
 import Navbar from './Navbar'
+import PlaybackProvider from './PlaybackProvider'
+import FloatingPlayer from './FloatingPlayer'
 import { Language, profile, useText } from '../data/site'
 
 function Footer() {
@@ -19,31 +21,43 @@ function Footer() {
   )
 }
 
+function initialEnglish() {
+  try {
+    const choice = localStorage.getItem('preferredLanguage')
+    if (choice === 'en' || choice === 'zh-CN') return choice === 'en'
+    // The old site saved zh-CN on every first visit. Only en was an explicit choice.
+    if (localStorage.getItem('language') === 'en') return true
+  } catch { /* Use the browser preference when storage is blocked. */ }
+  const language = navigator.languages?.[0] || navigator.language
+  return !/^zh(?:-|$)/i.test(language)
+}
+
 export default function Layout() {
-  const [english, setEnglish] = useState(() => {
-    try { return localStorage.getItem('language') === 'en' }
-    catch { return false }
-  })
+  const [english, setEnglish] = useState(initialEnglish)
+  function toggle() {
+    setEnglish(!english)
+    try { localStorage.setItem('preferredLanguage', english ? 'zh-CN' : 'en') }
+    catch { /* Keep the choice for the current session. */ }
+  }
+
   const { pathname } = useLocation()
   const home = pathname === '/'
-  useEffect(() => {
-    const lang = english ? 'en' : 'zh-CN'
-    document.documentElement.lang = lang
-    try { localStorage.setItem('language', lang) }
-    catch { /* Language switching still works when storage is blocked. */ }
-  }, [english])
-  useEffect(() => {
+  useLayoutEffect(() => {
+    document.documentElement.lang = english ? 'en' : 'zh-CN'
     const heading = document.querySelector('h1')?.innerText
     document.title = home ? profile.name + ' · ' + profile.handle : heading + ' · ' + profile.name
   }, [home, pathname, english])
 
   return (
-    <Language.Provider value={{ english, toggle: () => setEnglish(!english) }}>
-      <div className={home ? 'site home' : 'site inner'}>
-        <Navbar />
-        <main className={home ? '' : 'wrap subpage'}><Outlet /></main>
-        <Footer />
-      </div>
+    <Language.Provider value={{ english, toggle }}>
+      <PlaybackProvider>
+        <div className={home ? 'site home' : 'site inner'}>
+          <Navbar />
+          <main className={home ? '' : 'wrap subpage'}><Outlet /></main>
+          <Footer />
+          <FloatingPlayer />
+        </div>
+      </PlaybackProvider>
       <ScrollRestoration />
     </Language.Provider>
   )
