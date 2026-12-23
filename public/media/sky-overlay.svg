@@ -2,9 +2,9 @@
   <!-- Match the sky directly above and below the original shooting star. -->
   <defs>
     <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="1275" y1="68" x2="1290" y2="98">
-      <stop stop-color="#18194f"/>
-      <stop offset=".5" stop-color="#1b1b53"/>
-      <stop offset="1" stop-color="#1e1d57"/>
+      <stop stop-color="#1a1c54"/>
+      <stop offset=".5" stop-color="#1d1d57"/>
+      <stop offset="1" stop-color="#1f1e5a"/>
     </linearGradient>
   </defs>
   <path d="M1210 118 Q1274 75 1356 46" fill="none" stroke="url(#night)" stroke-width="28" stroke-linecap="round"/>
