@@ -7,6 +7,7 @@ export type Work = {
   id: string
   type: Category
   title: string
+  titleEn?: string
   summary: string
   summaryEn?: string
   description: string

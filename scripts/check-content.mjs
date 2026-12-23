@@ -58,7 +58,7 @@ const ids = new Set()
 works.forEach((work, i) => {
   const path = `works[${i}]`
   fields(work, path, ['id', 'type', 'title', 'summary', 'description', 'cover'],
-    ['summaryEn', 'descriptionEn', 'image', 'audio', 'audio8bit', 'artist', 'repo', 'docs', 'url'])
+    ['titleEn', 'summaryEn', 'descriptionEn', 'image', 'audio', 'audio8bit', 'artist', 'repo', 'docs', 'url'])
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(work.id)) fail(path + '.id', '请用小写字母、数字和单个连字符，如 cat-street')
   if (ids.has(work.id)) fail(path + '.id', `作品标识 ${work.id} 重复`)
   ids.add(work.id)

@@ -15,8 +15,9 @@ export default function Player({ track, compact = false }: { track: Work; compac
   const [error, setError] = useState(false)
   const [elapsed, setElapsed] = useState(0)
   const [duration, setDuration] = useState(0)
+  const title = t(track.title, track.titleEn)
   const credit = track.artist ? 'by ' + track.artist : ''
-  const label = (playing ? t('暂停', 'Pause') : t('播放', 'Play')) + ' ' + track.title + (credit ? ' ' + credit : '')
+  const label = (playing ? t('暂停', 'Pause') : t('播放', 'Play')) + ' ' + title + (credit ? ' ' + credit : '')
 
   useEffect(() => {
     const player = audio.current!
@@ -61,7 +62,7 @@ export default function Player({ track, compact = false }: { track: Work; compac
       <button type="button" className="play-toggle" aria-label={label} onClick={toggle}>
         <span className="play-icon">{playing ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" />}</span>
         {compact && <>
-          <span className="track-name">{track.title}</span>
+          <span className="track-name">{title}</span>
           {credit && <span className="track-credit">{credit}</span>}
           {!track.audio8bit && track.tags?.[0] && <span className="track-source">{track.tags[0]}</span>}
           <span className="bars" aria-hidden>{[7, 14, 21, 12, 17, 8, 13].map((v, i) =>
@@ -70,7 +71,7 @@ export default function Player({ track, compact = false }: { track: Work; compac
       </button>
       {!compact && <>
         <span>{clock(elapsed)}</span>
-        <input type="range" aria-label={t('播放进度', 'Seek') + ' ' + track.title} min={0} max={duration} step="0.1"
+        <input type="range" aria-label={t('播放进度', 'Seek') + ' ' + title} min={0} max={duration} step="0.1"
           aria-valuetext={clock(elapsed) + ' / ' + clock(duration)} value={elapsed} onChange={e => {
             setElapsed(e.target.valueAsNumber)
             audio.current!.currentTime = e.target.valueAsNumber
@@ -78,7 +79,7 @@ export default function Player({ track, compact = false }: { track: Work; compac
         <span>{clock(duration)}</span>
       </>}
       {track.audio8bit && (
-        <div className="mix-switch" role="group" aria-label={track.title + t('版本', ' version')}>
+        <div className="mix-switch" role="group" aria-label={title + t('版本', ' version')}>
           <button type="button" aria-pressed={chip} onClick={() => selectMix(true)}>8-bit</button>
           <button type="button" aria-pressed={!chip} onClick={() => selectMix(false)}>{t('钢琴', 'Piano')}</button>
         </div>

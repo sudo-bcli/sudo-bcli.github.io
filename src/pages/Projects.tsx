@@ -14,7 +14,8 @@ export function NotFound() {
 
 function Project({ work }: { work: Work }) {
   const t = useText()
-  const { type, title, tags, description, descriptionEn, cover, image, audio, repo, docs, url } = work
+  const title = t(work.title, work.titleEn)
+  const { type, tags, description, descriptionEn, cover, image, audio, repo, docs, url } = work
   return (
     <article className="project">
       <div>
@@ -52,7 +53,7 @@ function TrackList({ items }: { items: Work[] }) {
           <Link to={'/music/' + track.id} state={{ origin: pathname }}>
             <img width="192" height="108" src={track.cover} alt="" />
             <div>
-              <h2>{track.title}{track.artist && <small className="track-credit">by {track.artist}</small>}<ArrowUpRight size={18} aria-hidden /></h2>
+              <h2>{t(track.title, track.titleEn)}{track.artist && <small className="track-credit">by {track.artist}</small>}<ArrowUpRight size={18} aria-hidden /></h2>
               <p>{t(track.summary, track.summaryEn)}</p>
             </div>
           </Link>

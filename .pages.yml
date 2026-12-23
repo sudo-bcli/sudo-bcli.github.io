@@ -50,6 +50,7 @@ content:
             summary: "{index}. {title}"
         fields:
           - { name: title, label: 作品名, type: string, required: true }
+          - { name: titleEn, label: 作品名（英文）, type: string }
           - name: id
             label: 作品标识
             type: string
