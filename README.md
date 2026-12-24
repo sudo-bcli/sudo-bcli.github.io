@@ -22,7 +22,29 @@
 - 如果钢琴曲另有时间轴相同的 8-bit 版，填写 `audio8bit` 即可启用切换。首页、音乐列表和详情页默认选钢琴。切换会保留播放位置，不会自动开始播放暂停中的曲子。
 - `summary` 用一句话说清作品，`description` 可写玩法、用途或创作背景。`url` 指向试玩、下载或产品页，`repo` 指向源码。`docs` 是可选的项目文档网址。各项目的 GitHub Pages 上线并确认可访问后，填入完整 HTTPS 地址即可显示「项目文档」按钮，原有下载、试玩和源码入口会保留。
 - `papers` 现在为空。每篇填写 `title`、`authors`、`venue`、`year`（文本）和 `url`（论文页面或 DOI 链接）。可选填 `abstract`、`abstractEn`、`pdf` 和 `code`。按希望展示的顺序排列。
-- 博客文章保存在 [src/data/posts.ts](src/data/posts.ts)。新增博客地址时也应更新 [静态入口](scripts/pages.mjs)。
+
+## 写博客和管理评论
+
+在「编辑本站」打开[管理博客](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/collection/blog)，或直接在 Pages CMS 的 `source` 分支选择「博客」并新建文章。
+
+1. 填中文标题、文章标识和发布日期。标识用小写字母、数字和短横线，例如 `learning-godot`。它决定链接 `/blog/learning-godot/` 和评论归属，请保持唯一，发布后不要更改。
+2. 在「标签」里每项填一个词，例如「游戏开发」「学术」或「人生感悟」。网站会自动合并相同的标签，按日期从新到旧排列文章。标签可与年份、月份组合筛选，筛选后的网址可以直接分享。
+3. 在中文正文里写 Markdown。英文标题、英文正文均可选，留空时显示对应的中文内容。每种语言可单独填摘要，省略时取正文首段。标签和评论在两种语言间共用。
+4. 直接输入 Markdown 源码。用 `##` 和 `###` 生成两级目录，用 `![图片说明](/media/example.png)` 引用已上传的图片。支持表格、代码块和 KaTeX 公式。下例中的两行 `$$` 要各占一行。排版效果在网站上查看。
+
+```md
+## 瞬时速度
+
+设位置为 $s(t)=t^2$，速度是位置对时间的导数。
+
+$$
+v(t) = \frac{ds}{dt} = 2t
+$$
+```
+
+每篇文章在 [src/posts](src/posts/) 下保存为一份 Markdown，可参考 [hello-world.md](src/posts/hello-world.md)。手动编辑时，文件顶部的 YAML 包含元数据和 `bodyEn`，第二个 `---` 之后是中文正文。保存后构建脚本自动生成列表与各篇文章的静态入口。
+
+软件、音乐、游戏和博客详情页通过 [giscus](https://giscus.app/zh-CN) 嵌入本仓库的 [GitHub Discussions](https://github.com/sudo-bcli/sudo-bcli.github.io/discussions)。读者可直接阅读，登录 GitHub 后可以评论、回复或添加表情。首次互动时创建讨论。讨论归在 General，文章按 `post:文章标识` 匹配，作品按 `work:类型/作品标识` 匹配。更换标题不影响评论。请保留 Discussions 功能及 giscus 对此仓库的授权。
 
 ## 本地开发
 
@@ -33,7 +55,7 @@ npm ci
 npm run dev
 ```
 
-`npm run lint` 检查代码。`npm run build` 校验内容、检查类型并为各页面生成静态入口，方便在 GitHub Pages 直接打开详情链接。`npm run preview` 在本地查看构建结果。若校验失败，查看输出中的字段和文件名，修正后重新构建。
+`npm run lint` 检查代码。`node --test scripts/blog.test.mjs` 检查 Markdown、公式和文章字段。`npm run build` 校验内容、检查类型并为各页面生成静态入口，方便在 GitHub Pages 直接打开详情链接。`npm run preview` 在本地查看构建结果。若校验失败，查看输出中的字段和文件名，修正后重新构建。
 
 ## 素材
 

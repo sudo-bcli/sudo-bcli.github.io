@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, BookOpen, Gamepad2 } from 'lucide-react'
+import Comments from '../components/Comments'
 import Gallery from '../components/Gallery'
 import { CategoryIcon, GitHub, Sparkles } from '../components/Icons'
 import Player from '../components/Player'
@@ -87,7 +88,10 @@ export default function Projects({ type }: { type: Category }) {
           navigate(-1)
         }
       }}><ArrowLeft size={16} />{fromList ? t(...labels[type]) : t('返回作品集', 'Back to work')}</Link>
-      {work ? <Project work={work} /> : <>
+      {work ? <>
+        <Project work={work} />
+        <Comments term={'work:' + work.type + '/' + work.id} />
+      </> : <>
         <h1 className="section-title"><Sparkles />{t(...labels[type])}</h1>
         {type === 'music' && items.length ? <TrackList items={items} /> : <Gallery items={items} category={type} />}
       </>}

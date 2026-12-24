@@ -1,0 +1,18 @@
+.comments {
+  width: min(100%, 760px);
+  margin: clamp(42px, 6vw, 78px) auto 0;
+  padding-top: 23px;
+  border-top: 1px solid var(--line);
+}
+.music-detail + .comments { width: min(90%, 800px); }
+.comments-heading, .comments-heading h2, .comments-heading a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.comments-heading { flex-wrap: wrap; justify-content: space-between; margin-bottom: 18px; }
+.comments-heading h2 { font-size: 21px; }
+.comments-heading h2 svg { color: var(--peach); }
+.comments-heading a { font-size: 14px; color: var(--muted); gap: 4px; }
+.comments-heading a:hover { color: var(--peach); }
+.comments giscus-widget { display: block; min-height: 180px; }

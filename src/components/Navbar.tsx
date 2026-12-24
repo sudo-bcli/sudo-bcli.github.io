@@ -23,6 +23,7 @@ export default function Navbar() {
         <nav id="navigation" aria-label={t('主导航', 'Main navigation')} onClick={close}>
           <NavLink to="/" end>{t('首页', 'Home')}</NavLink>
           {categories.map(c => <NavLink key={c} to={'/' + c}>{t(...labels[c])}</NavLink>)}
+          <NavLink to="/blog">{t('博客', 'Blog')}</NavLink>
           <NavLink to="/papers">{t('论文', 'Papers')}</NavLink>
           <NavLink to="/about">{t('关于我', 'About')}</NavLink>
         </nav>

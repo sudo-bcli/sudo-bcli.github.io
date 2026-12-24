@@ -113,3 +113,51 @@ content:
             options:
               extensions: [pdf]
           - { name: code, label: 代码链接, component: link }
+
+  - name: blog
+    label: 博客
+    type: collection
+    path: src/posts
+    filename: '{id}.md'
+    subfolders: false
+    format: yaml-frontmatter
+    view:
+      fields: [title, titleEn, date, tags]
+      primary: title
+      sort: [date, title]
+      search: [title, titleEn, tags]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: 中文标题, type: string, required: true }
+      - { name: titleEn, label: 英文标题, type: string }
+      - name: id
+        label: 文章标识
+        type: string
+        required: true
+        description: 例如 learning-godot。用于文章链接和评论，发布后请保持不变。
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: 请使用小写英文字母、数字和单个短横线。
+      - name: date
+        label: 发布日期
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+        description: 自由添加，每项一个标签。博客会自动汇总，例如游戏开发、编程、音乐。
+      - { name: summary, label: 中文摘要, type: text, description: 留空时使用正文首段。 }
+      - { name: summaryEn, label: 英文摘要, type: text }
+      - name: body
+        label: 中文正文（Markdown）
+        type: code
+        required: true
+        options: { format: markdown }
+        description: '用 ## 和 ### 生成目录。行内公式用 $...$，独立公式用上下各一行的 $$ 包围。'
+      - name: bodyEn
+        label: 英文正文（Markdown）
+        type: code
+        options: { format: markdown }
+        description: 可选。英文正文留空时使用中文正文。

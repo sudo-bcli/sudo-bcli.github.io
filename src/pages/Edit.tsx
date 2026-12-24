@@ -19,6 +19,14 @@ export default function Edit() {
         </a>
       </section>
       <section className="row">
+        <h2>{t('写博客', 'Write a post')}</h2>
+        <p>{t('选择「博客」新建或编辑文章。填写中英文标题、日期和自定义标签，用 Markdown 写正文。二级、三级标题生成目录，行内公式用 $...$，独立公式用 $$ 包围。', 'Open Blog to create or edit a post. Add titles, a date and your own tags. Use Markdown for both languages, ## and ### for the outline, and $...$ or $$ for math.')}</p>
+        <a className="button" target="_blank" rel="noreferrer"
+          href={'https://app.pagescms.org/github/' + repo + '/source/collection/blog'}>
+          <PanelsTopLeft size={18} />{t('管理博客', 'Manage posts')} <ArrowUpRight size={16} />
+        </a>
+      </section>
+      <section className="row">
         <h2>{t('直接修改内容文件', 'Edit the content file')}</h2>
         <p>{t('已有 GitHub 写入权限即可编辑 content.json。保存到 source 分支前，请检查文件格式和素材路径。', 'With GitHub write access, edit content.json directly. Check JSON formatting and media paths before committing to source.')}</p>
         <a className="button" target="_blank" rel="noreferrer"
