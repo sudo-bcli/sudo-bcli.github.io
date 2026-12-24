@@ -11,167 +11,205 @@
   },
   "works": [
     {
+      "title": "Ref Raven",
       "id": "ref-raven",
       "type": "software",
-      "title": "Ref Raven",
       "summary": "把图片和 3D 模型悬在画布上，调好角度就能描。",
       "summaryEn": "Float photos and 3D models over your canvas for tracing.",
       "description": "画到一个难找参考的角度时，把 3D 模型拖进 Ref Raven，转到想要的视角，再调低窗口的不透明度。打开描图模式，画笔就能穿过参考窗，直接落在下方的 Krita 画布上。\n\n也可以把几张参考图排在一起，或者按 Ctrl+C 复制透明背景的模型截图，粘贴到画稿里。",
       "descriptionEn": "When the angle you need is hard to find, drop a 3D model into Ref Raven. Rotate it into place and lower the window opacity. In tracing mode, pen strokes pass through the overlay to your canvas in Krita.\n\nYou can also arrange several reference images side by side or press Ctrl+C to copy a transparent PNG of the model into your drawing.",
       "cover": "/media/ref-raven.webp",
       "image": "/media/ref-raven-overlay.webp",
-      "tags": ["Windows", "Electron", "Three.js"],
       "repo": "https://github.com/sudo-bcli/ref-raven",
-      "url": "https://sudo-bcli.github.io/ref-raven/"
+      "url": "https://sudo-bcli.github.io/ref-raven/",
+      "tags": [
+        "Windows",
+        "Electron",
+        "Three.js"
+      ]
     },
     {
+      "title": "NewsRat",
       "id": "news-rat",
       "type": "software",
-      "title": "NewsRat",
       "summary": "省流鼠把多个 YouTube 频道汇成一份有声简报。",
       "summaryEn": "Turn updates from several YouTube channels into one audio briefing.",
       "description": "通勤路上只有五分钟？选几个常看的 YouTube 频道，省流鼠会把新视频里的同一条新闻放在一起讲，保留各家的不同看法。听到感兴趣的地方，还可以按时间戳回到原视频。\n\n简报可以选中文或英文，时长从 1 到 10 分钟。转录、摘要和朗读都在本机完成，分别用到了 Whisper、Ollama 和语音合成工具。",
       "descriptionEn": "Five minutes on the way to work? Pick a few YouTube channels and NewsRat groups their coverage of the same story, keeping different views in the mix. Timestamps take you back to the original clips.\n\nChoose a briefing in English or Chinese, from one to ten minutes long. Whisper transcribes the videos, Ollama summarizes them and a speech engine reads the result aloud, all on your computer.",
       "cover": "/media/news-rat.webp",
       "image": "/media/news-rat-menu.webp",
-      "tags": ["Python", "Whisper", "Ollama"],
       "repo": "https://github.com/sudo-bcli/news-rat",
-      "url": "https://sudo-bcli.github.io/news-rat/"
+      "url": "https://sudo-bcli.github.io/news-rat/",
+      "tags": [
+        "Python",
+        "Whisper",
+        "Ollama"
+      ]
     },
     {
+      "title": "Cat Street",
       "id": "cat-street",
       "type": "game",
-      "title": "Cat Street",
       "summary": "扮演猫咪邮递员，抄一条穿过地球的近路。",
       "summaryEn": "Deliver mail as a cat taking a shortcut through the Earth.",
       "description": "从夕阳下的小镇出发，你会往哪儿走？往上可以飞出大气层，往下可以钻进地底，从地球另一端倒立着冒出来。\n\n用方向键移动，按空格跳跃，再按一次二段跳。按住 J 发射信封，击败挡路的猫，给传送门充能。",
       "descriptionEn": "Start in a little town at sunset. Fly into space or dive into a cavern and pop out upside down on the other side of the planet.\n\nMove with the arrow keys and press Space twice to double-jump. Hold J to fire envelopes at rival cats and charge the portal.",
       "cover": "/media/cat-street.webp",
       "image": "/media/street.png",
-      "tags": ["Godot", "Linux Game Jam 2022"],
       "repo": "https://github.com/sudo-bcli/cat_street",
-      "url": "https://bcli.itch.io/cat-street"
+      "url": "https://bcli.itch.io/cat-street",
+      "tags": [
+        "Godot",
+        "Linux Game Jam 2022"
+      ]
     },
     {
+      "title": "Shrink Shrimp",
       "id": "shrink-shrimp",
       "type": "software",
-      "title": "Shrink Shrimp",
       "summary": "把扫描版 PDF 拖给压缩虾，一次压缩多个文件。",
       "summaryEn": "Drag in a batch of scanned PDFs to shrink them in one go.",
       "description": "扫描件一多，PDF 就很容易占满邮箱附件的额度。把文件拖到小虾上，它会用 Ghostscript 逐个压缩，在原文件旁边保存带有 shrink 前缀的副本。\n\nWindows 版自带 Ghostscript，macOS 和 Linux 用户可以参考仓库里的安装说明。",
       "descriptionEn": "Scans can quickly outgrow an email attachment. Drop your PDFs onto the shrimp and Ghostscript will compress them one by one. It saves copies with a shrink prefix alongside the originals.\n\nGhostscript comes with the Windows build. See the repository for installation steps on macOS and Linux.",
       "cover": "/media/shrimp.webp",
-      "tags": ["Electron", "Ghostscript", "PDF"],
       "repo": "https://github.com/sudo-bcli/shrink-shrimp",
-      "url": "https://github.com/sudo-bcli/shrink-shrimp/releases"
+      "url": "https://github.com/sudo-bcli/shrink-shrimp/releases",
+      "tags": [
+        "Electron",
+        "Ghostscript",
+        "PDF"
+      ]
     },
     {
-      "id": "sunset",
-      "type": "music",
       "title": "夕阳",
       "titleEn": "Sunset",
-      "artist": "bcli",
+      "id": "sunset",
+      "type": "music",
       "summary": "同一段旋律，钢琴和 8-bit 两种听法。",
       "summaryEn": "One sunset melody, played on piano and in 8-bit.",
       "description": "《夕阳》来自两段自弹自唱的录音，一段是前奏和主歌，另一段是副歌。我把它们整理成一首钢琴曲，保留了乐句间的停顿。\n\n两版都是每分钟 70 拍。试试在副歌中途切到 8-bit 版，让方波接过钢琴的旋律。",
       "descriptionEn": "Sunset began as two voice-and-piano recordings, one for the intro and verse and one for the chorus. I arranged them for piano and kept the pauses between phrases.\n\nBoth versions play at 70 BPM. Try switching to 8-bit halfway through the chorus to hear a square wave take over the melody.",
       "cover": "/media/sunset.webp",
+      "artist": "bcli",
       "audio": "/media/sunset.mp3",
       "audio8bit": "/media/sunset-8bit.mp3",
-      "tags": ["Piano", "8-bit"]
+      "tags": [
+        "Piano",
+        "8-bit"
+      ]
     },
     {
-      "id": "castle",
-      "type": "music",
       "title": "冒险启程",
       "titleEn": "The Adventure Begins",
-      "artist": "bcli",
+      "id": "castle",
+      "type": "music",
       "summary": "日出时分，三位冒险者踏上通往雪山的窄路。",
       "summaryEn": "At sunrise, three adventurers set out along a narrow trail toward the snowy peaks.",
       "description": "天亮了，才看清前面的路有多险。山脊上，三个人迎着风站了一会儿。一个人迈出了第一步，另外两个人也跟了上去。\n\n我想用这首曲子写下那一刻的勇气。钢琴反复敲出的和弦，是他们一步一步往前走的声音。",
       "descriptionEn": "Only at sunrise can they see how steep the trail is. For a moment, the three stand still in the wind. Then one takes a step, and the other two follow.\n\nI wanted to capture the courage it takes to make that first move. In the repeated piano chords, I hear their footsteps.",
       "cover": "/media/castle.webp",
+      "artist": "bcli",
       "audio": "/media/castle.mp3",
-      "tags": ["Piano"]
+      "tags": [
+        "Piano"
+      ]
     },
     {
-      "id": "flower",
-      "type": "music",
       "title": "花",
       "titleEn": "Flower",
-      "artist": "bcli",
-      "summary": "一朵白花，在风里轻轻摇曳。",
-      "summaryEn": "A single white flower sways in the breeze.",
-      "description": "风停了，白花还在轻轻地摇。\n\n最后一个琴键松开了，声音也过了一会儿才散去。",
-      "descriptionEn": "The wind has died down, but the white flower is still swaying.\n\nI lift my finger from the last key. The note lingers a little longer, too.",
+      "id": "flower",
+      "type": "music",
+      "summary": "一段形容花儿在风中摇曳的灵感音乐",
+      "summaryEn": "An inspired piece of music evoking flowers swaying in the breeze",
+      "description": "这段音乐的灵感来自于爬山时，看到的山坡上的一朵白花",
+      "descriptionEn": "This piece of music was inspired by a white flower I saw on a hillside while hiking.",
       "cover": "/media/flower.webp",
+      "artist": "bcli",
       "audio": "/media/flower.mp3",
-      "tags": ["Piano"]
+      "tags": [
+        "Piano"
+      ]
     },
     {
+      "title": "PyChordPrompter",
       "id": "py-chord-prompter",
       "type": "software",
-      "title": "PyChordPrompter",
       "summary": "在终端跟着 MIDI 伴奏，看和弦与歌词练弹唱。",
       "summaryEn": "Practice with chords, lyrics and MIDI backing in the terminal.",
       "description": "弹唱时不用一边数拍子一边翻谱。倒计时结束后，终端会跟着伴奏显示和弦、歌词和持续拍数。\n\n可以放慢速度练习、移调到适合自己的音域，或是打开循环反复唱。每首歌都用一份 JSON 文件记录。",
       "descriptionEn": "After a short count-in, chords, lyrics and beat counts scroll in sync with the backing track. Slow it down, transpose to a comfortable key or loop it for another take. Each song lives in a JSON file.",
       "cover": "/media/chords.webp",
-      "tags": ["Python", "MIDI", "CLI"],
-      "repo": "https://github.com/sudo-bcli/py-chord-prompter"
+      "repo": "https://github.com/sudo-bcli/py-chord-prompter",
+      "tags": [
+        "Python",
+        "MIDI",
+        "CLI"
+      ]
     },
     {
-      "id": "ocean",
-      "type": "music",
       "title": "海洋",
       "titleEn": "Ocean",
-      "artist": "bcli",
+      "id": "ocean",
+      "type": "music",
       "summary": "水下游戏配乐，音符像气泡。",
       "summaryEn": "A short underwater game cue with a bubbling melody.",
       "description": "用 GarageBand 写的一小段游戏配乐。低音走得慢，高音在鼓点之间跳来跳去，偶尔冒出一串气泡声。",
       "descriptionEn": "I made this short game cue in GarageBand. The bass takes its time while little plucked notes and bubbles pop up between drum hits.",
       "cover": "/media/ocean.webp",
+      "artist": "bcli",
       "audio": "/media/ocean.mp3",
-      "tags": ["GarageBand", "Game Music"]
+      "tags": [
+        "GarageBand",
+        "Game Music"
+      ]
     },
     {
+      "title": "Isometric Cameras",
       "id": "isometric-cameras",
       "type": "software",
-      "title": "Isometric Cameras",
       "summary": "按下 Shift + A，在 Blender 里添加等距相机。",
       "summaryEn": "Add an isometric camera in Blender with Shift + A.",
       "description": "给方格游戏渲染建筑和地形时，每个物件都要从同一个角度看过去。装好这个插件后，就可以从 Blender 的添加菜单直接创建等距相机。\n\n这是我写的第一个 Blender 插件。",
       "descriptionEn": "Buildings and terrain tiles need a consistent angle to line up in a game. This add-on puts isometric cameras right in Blender’s Add menu. It was my first Blender add-on.",
       "cover": "/media/isometric.webp",
-      "tags": ["Blender", "Python"],
       "repo": "https://github.com/sudo-bcli/isometric-cameras",
-      "url": "https://github.com/sudo-bcli/isometric-cameras/releases"
+      "url": "https://github.com/sudo-bcli/isometric-cameras/releases",
+      "tags": [
+        "Blender",
+        "Python"
+      ]
     },
     {
-      "id": "asteroid-belt",
-      "type": "music",
       "title": "探索小行星带",
       "titleEn": "Exploring the Asteroid Belt",
-      "artist": "bcli",
+      "id": "asteroid-belt",
+      "type": "music",
       "summary": "跟着鼓点穿过小行星带。",
       "summaryEn": "A game cue for weaving through asteroids, one beat at a time.",
       "description": "用 GarageBand 做的太空探索配乐。底鼓一直往前走，合成器的回声忽远忽近，到最后才加上一小段密集的鼓点。",
       "descriptionEn": "I made this space exploration cue in GarageBand. A steady kick keeps the ship moving as synth echoes drift in and out. A quick drum fill closes the piece.",
       "cover": "/media/asteroid-belt.webp",
+      "artist": "bcli",
       "audio": "/media/asteroid-belt.mp3",
-      "tags": ["GarageBand", "Game Music"]
+      "tags": [
+        "GarageBand",
+        "Game Music"
+      ]
     },
     {
+      "title": "Color",
       "id": "color",
       "type": "software",
-      "title": "Color",
       "summary": "给 Go 程序的终端输出加上颜色。",
       "summaryEn": "A small Go library for colorful terminal output.",
       "description": "在一长串终端输出里，用颜色把错误、提醒和成功信息区分开。给字符串套上对应的颜色函数，就可以直接交给 fmt.Println 输出。适用于 macOS 和 Linux 终端。",
       "descriptionEn": "Make errors, warnings and success messages easier to spot in terminal logs. Wrap a string in a color function and pass it to fmt.Println. Designed for macOS and Linux shells.",
       "cover": "/media/color.webp",
-      "tags": ["Go", "CLI"],
-      "repo": "https://github.com/sudo-bcli/color"
+      "repo": "https://github.com/sudo-bcli/color",
+      "tags": [
+        "Go",
+        "CLI"
+      ]
     }
   ],
   "papers": []
