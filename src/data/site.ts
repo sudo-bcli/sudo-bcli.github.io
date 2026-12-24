@@ -1,11 +1,12 @@
 import { createContext, useContext } from 'react'
-import content from './content.json'
+import { collectWorks, orderForHome, papers as paperData, profile as profileData } from './content.mjs'
 
 export const categories = ['software', 'music', 'game'] as const
 export type Category = typeof categories[number]
 export type Work = {
   id: string
   type: Category
+  homeOrder?: number
   title: string
   titleEn?: string
   summary: string
@@ -45,12 +46,12 @@ type Profile = {
 }
 
 // Field types and media paths are checked before every production build.
-const data = content as { profile: Profile; works?: Work[]; papers?: Paper[] }
-export const profile = data.profile
-export const works = (data.works ?? []).map(work =>
+export const profile: Profile = profileData
+export const papers: Paper[] = paperData
+export const works = (collectWorks() as Work[]).map(work =>
   work.type === 'music' && !work.artist?.trim() ? { ...work, artist: 'bcli' } : work,
 )
-export const papers = data.papers ?? []
+export const homeWorks: Work[] = orderForHome(works)
 
 export const Language = createContext({ english: false, toggle: () => {} })
 

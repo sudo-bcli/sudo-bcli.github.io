@@ -3,14 +3,14 @@ import { ArrowDown, UserRound } from 'lucide-react'
 import { CategoryIcon, Sparkles } from '../components/Icons'
 import Gallery from '../components/Gallery'
 import Player from '../components/Player'
-import { categories, labels, profile, useText, works } from '../data/site'
+import { categories, homeWorks, labels, profile, useText, works } from '../data/site'
 
 export default function Home() {
   const t = useText()
   const [params, setParams] = useSearchParams()
   const filter = categories.find(c => c === params.get('type')) ?? 'all'
   const featuredTrack = works.find(project => project.type === 'music' && project.audio)
-  const items = filter === 'all' ? works : works.filter(project => project.type === filter)
+  const items = filter === 'all' ? homeWorks : works.filter(project => project.type === filter)
 
   return (
     <>

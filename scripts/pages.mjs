@@ -1,8 +1,8 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { listPosts } from './blog.mjs'
+import { collectWorks, profile } from '../src/data/content.mjs'
 
 // GitHub Pages serves real directories on refresh, before React Router starts.
-const { works = [], profile } = JSON.parse(readFileSync('src/data/content.json', 'utf8'))
 const template = readFileSync('dist/index.html', 'utf8')
 const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
 
@@ -22,5 +22,5 @@ for (const [path, label] of Object.entries({
 })) page(path, label + ' · ' + profile.name, profile.tagline)
 
 for (const post of listPosts()) page('blog/' + post.slug, post.title + ' · ' + profile.name, post.summary)
-for (const work of works ?? []) page(work.type + '/' + work.id, work.title + ' · ' + profile.name, work.summary)
+for (const work of collectWorks()) page(work.type + '/' + work.id, work.title + ' · ' + profile.name, work.summary)
 copyFileSync('dist/index.html', 'dist/404.html')

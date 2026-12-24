@@ -1,0 +1,10 @@
+{
+  "name": "Benjamin Lee",
+  "handle": "sudo-bcli",
+  "github": "https://github.com/sudo-bcli",
+  "contact": "https://github.com/sudo-bcli/sudo-bcli/issues",
+  "tagline": "搞科研，写代码，做游戏，也写音乐。",
+  "taglineEn": "I do research, write code, make games and compose music.",
+  "bio": "你好，我是 Benjamin，也叫 sudo-bcli。我是一名程序员，喜欢做游戏、研究计算机图形，也会写点音乐。\n\n我的小工具常常从一件具体的事开始。想练琴时跟上和弦，就做了 PyChordPrompter。想在 Blender 里快速摆好等距相机，就写了自己的第一个 Blender 插件。\n\n参加 Linux Game Jam 2022 时，我花了十天做出《Cat Street》的原型。你可以让猫咪邮递员向上飞出大气层，也可以一路往下钻，从地球另一端冒出来。",
+  "bioEn": "Hi, I’m Benjamin. On GitHub I go by sudo-bcli. I’m a programmer who enjoys computer graphics, making games and composing music.\n\nMy tools often start with a small problem. I made PyChordPrompter to follow chord changes during practice. My first Blender add-on came from wanting a quicker way to set up an isometric camera.\n\nI spent ten days making the first Cat Street prototype for Linux Game Jam 2022. The little mail carrier can fly into space or dig through the planet to deliver a letter."
+}

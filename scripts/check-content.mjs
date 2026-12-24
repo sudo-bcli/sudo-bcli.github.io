@@ -1,9 +1,8 @@
-import { readFileSync, statSync } from 'node:fs'
-
-const file = 'src/data/content.json'
+import { statSync } from 'node:fs'
+import { papers, profile, workLists } from '../src/data/content.mjs'
 
 function fail(path, message) {
-  console.error(`${file} → ${path} ${message}`)
+  console.error(`src/data/content/${path} ${message}`)
   process.exit(1)
 }
 
@@ -40,38 +39,30 @@ function checkLink(value, key, path) {
   fail(path, key === 'contact' ? '请使用 HTTPS 或 mailto 链接' : '请使用 HTTPS 链接')
 }
 
-let content
-try {
-  content = JSON.parse(readFileSync(file, 'utf8'))
-} catch (error) {
-  fail('无法读取 JSON', error.message)
-}
-
-fields(content?.profile, 'profile', ['name', 'handle', 'github', 'contact', 'tagline', 'bio'], ['taglineEn', 'bioEn'])
-// Pages CMS 保存时可能省略空列表。
-const works = content.works ?? []
-const papers = content.papers ?? []
-if (!Array.isArray(works)) fail('works', '必须是数组')
-if (!Array.isArray(papers)) fail('papers', '必须是数组，暂无论文请填写 []')
+fields(profile, 'profile.json', ['name', 'handle', 'github', 'contact', 'tagline', 'bio'], ['taglineEn', 'bioEn'])
 
 const ids = new Set()
-works.forEach((work, i) => {
-  const path = `works[${i}]`
-  fields(work, path, ['id', 'type', 'title', 'summary', 'description', 'cover'],
-    ['titleEn', 'summaryEn', 'descriptionEn', 'image', 'audio', 'audio8bit', 'artist', 'repo', 'docs', 'url'])
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(work.id)) fail(path + '.id', '请用小写字母、数字和单个连字符，如 cat-street')
-  if (ids.has(work.id)) fail(path + '.id', `作品标识 ${work.id} 重复`)
-  ids.add(work.id)
-  if (!['software', 'game', 'music'].includes(work.type)) fail(path + '.type', '请选择 software、game 或 music')
-  if (work.audio8bit && (work.type !== 'music' || !work.audio)) {
-    fail(path + '.audio8bit', '请先为音乐作品填写原版试听音频')
-  }
-  const tags = work.tags ?? []
-  if (!Array.isArray(tags) || !tags.every(tag => typeof tag === 'string' && tag.trim())) {
-    fail(path + '.tags', '请填写文本数组，暂无标签请填写 []')
-  }
-})
+for (const [type, entries] of Object.entries(workLists)) {
+  if (!Array.isArray(entries)) fail(type + '.json', '必须是数组')
+  entries.forEach((work, i) => {
+    const path = type + '.json[' + i + ']'
+    fields(work, path, ['id', 'title', 'summary', 'description', 'cover'],
+      ['titleEn', 'summaryEn', 'descriptionEn', 'image', 'audio', 'audio8bit', 'artist', 'repo', 'docs', 'url'])
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(work.id)) fail(path + '.id', '请用小写字母、数字和单个连字符，如 cat-street')
+    if (ids.has(work.id)) fail(path + '.id', '作品标识重复 ' + work.id)
+    ids.add(work.id)
+    if (work.homeOrder != null && !Number.isFinite(work.homeOrder)) fail(path + '.homeOrder', '请填写数字或留空')
+    if (work.audio8bit && (type !== 'music' || !work.audio)) {
+      fail(path + '.audio8bit', '请先为音乐作品填写原版试听音频')
+    }
+    const tags = work.tags ?? []
+    if (!Array.isArray(tags) || !tags.every(tag => typeof tag === 'string' && tag.trim())) {
+      fail(path + '.tags', '请填写文本数组，暂无标签请填写 []')
+    }
+  })
+}
 
+if (!Array.isArray(papers)) fail('papers.json', '必须是数组，暂无论文请填写 []')
 papers.forEach((paper, i) => {
-  fields(paper, `papers[${i}]`, ['title', 'authors', 'venue', 'year', 'url'], ['abstract', 'abstractEn', 'pdf', 'code'])
+  fields(paper, 'papers.json[' + i + ']', ['title', 'authors', 'venue', 'year', 'url'], ['abstract', 'abstractEn', 'pdf', 'code'])
 })

@@ -4,24 +4,33 @@
 
 ## 在线编辑
 
-打开页脚的「编辑本站」，任选一种方式。
+打开页脚的「编辑本站」，可直接进入对应的 Pages CMS 页面。首次使用按[官方指引](https://pagescms.org/docs/quick-start/)授权登录 GitHub，选择 `source` 分支。表单和媒体库由 [.pages.yml](.pages.yml) 配置。
 
-- **中文表单**　用 GitHub 登录 [Pages CMS](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/portfolio)。首次使用按[官方指引](https://pagescms.org/docs/quick-start/)安装 GitHub App，可仅授权 `sudo-bcli.github.io`。选中 `source` 分支，打开「个人主页」，修改个人资料、作品或论文后保存。表单配置保存在 [.pages.yml](.pages.yml)。
-- **GitHub 网页编辑**　用有写权限的账号直接[修改 content.json](https://github.com/sudo-bcli/sudo-bcli.github.io/edit/source/src/data/content.json)，不需要额外授权。新增文件时先上传到 [public/media](https://github.com/sudo-bcli/sudo-bcli.github.io/tree/source/public/media)，再填对应路径。
+| 内容 | 数据文件 |
+| --- | --- |
+| [个人资料](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/portfolio) | [profile.json](src/data/content/profile.json) |
+| [游戏](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/game) | [game.json](src/data/content/game.json) |
+| [软件](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/software) | [software.json](src/data/content/software.json) |
+| [音乐](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/music) | [music.json](src/data/content/music.json) |
+| [论文](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/papers) | [papers.json](src/data/content/papers.json) |
+| [博客](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/collection/blog) | [src/posts](src/posts/) |
 
-保存到 `source` 会触发原有的[发布工作流](.github/workflows/deploy.yml)。在 [Actions](https://github.com/sudo-bcli/sudo-bcli.github.io/actions) 查看构建和部署结果，再到[主页](https://sudo-bcli.github.io/)检查改动。发布会覆盖 `main` 的构建产物，请勿在那里手改内容。网站和仓库均公开，请只上传可以公开的文件。
+[图片](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/media/images)、[音频](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/media/audio) 和 [论文 PDF](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/media/pdfs) 分别显示对应格式。三个入口共用 [public/media](public/media/)，原有文件地址保持不变。上传论文后，去「论文」填写作者、标题等信息，在 PDF 字段中选择附件。
+
+也可以直接在 GitHub 编辑上表中的文件。保存到 `source` 会触发原有的[发布工作流](.github/workflows/deploy.yml)。在 [Actions](https://github.com/sudo-bcli/sudo-bcli.github.io/actions) 查看构建和部署结果，再到[主页](https://sudo-bcli.github.io/)检查改动。发布会覆盖 `main` 的构建产物，请勿在那里手改内容。网站和仓库均公开，请只上传可以公开的文件。
 
 ## 内容怎么填
 
-[内容文件](src/data/content.json)里的英文补充字段以 `En` 结尾，留空时显示中文。文字支持分段，表单中直接换行，JSON 中用 `\n\n`。图片、音频和 PDF 可用完整 HTTPS 地址，或用 `/media/文件名` 引用仓库中的文件。
+[内容文件](src/data/content/)里的英文补充字段以 `En` 结尾，留空时显示中文。文字支持分段，表单中直接换行，JSON 中用 `\n\n`。图片、音频和 PDF 可用完整 HTTPS 地址，或用 `/media/文件名` 引用仓库中的文件。
 
-- `profile` 管理名字、账号、首页短句、自我介绍、GitHub 和留言链接。
-- `works` 数组决定展示顺序。每件作品的 `type` 选择 `software`、`music` 或 `game`。`id` 使用小写英文字母、数字和短横线，发布后尽量不要修改，避免旧链接失效。
+- `profile.json` 管理名字、账号、首页短句、自我介绍、GitHub 和留言链接。
+- 游戏、软件、音乐各用一份 JSON 数组。分类由文件决定。作品 `id` 全站唯一，使用小写英文字母、数字和短横线。发布后请保持分类和标识不变，以保留链接与评论。
+- 拖动条目可调整该分类的顺序。首页「全部」按 `homeOrder` 从小到大排列，空值排最后。比如在 20 和 30 之间插入一件作品，填 25 即可。
 - `title` 填作品原名，`titleEn` 可填英文名。英文界面的作品卡片、详情页和播放器都会使用英文名，留空时沿用原名。
 - `cover` 为卡片封面，建议宽高比 16∶9。`image` 是详情页的真实截图，省略时显示封面。首页播放器选取第一首有 `audio` 的音乐，曲名后显示 `artist` 署名。单一音源会显示首个标签。音乐作品默认署名为 `bcli`。若要更改署名，在 `artist` 中填写名字即可。没有音频时播放器自动隐藏。只收录本人确认可公开展示的曲目和署名。
 - 如果钢琴曲另有时间轴相同的 8-bit 版，填写 `audio8bit` 即可启用切换。首页、音乐列表和详情页默认选钢琴。切换会保留播放位置，不会自动开始播放暂停中的曲子。
 - `summary` 用一句话说清作品，`description` 可写玩法、用途或创作背景。`url` 指向试玩、下载或产品页，`repo` 指向源码。`docs` 是可选的项目文档网址。各项目的 GitHub Pages 上线并确认可访问后，填入完整 HTTPS 地址即可显示「项目文档」按钮，原有下载、试玩和源码入口会保留。
-- `papers` 现在为空。每篇填写 `title`、`authors`、`venue`、`year`（文本）和 `url`（论文页面或 DOI 链接）。可选填 `abstract`、`abstractEn`、`pdf` 和 `code`。按希望展示的顺序排列。
+- `papers.json` 按列表顺序展示论文。每篇填写 `title`、`authors`、`venue`、`year`（文本）和 `url`（论文页面或 DOI 链接）。可选填 `abstract`、`abstractEn`、`pdf` 和 `code`。按希望展示的顺序排列。
 
 ## 写博客和管理评论
 
@@ -55,7 +64,7 @@ npm ci
 npm run dev
 ```
 
-`npm run lint` 检查代码。`node --test scripts/blog.test.mjs` 检查 Markdown、公式和文章字段。`npm run build` 校验内容、检查类型并为各页面生成静态入口，方便在 GitHub Pages 直接打开详情链接。`npm run preview` 在本地查看构建结果。若校验失败，查看输出中的字段和文件名，修正后重新构建。
+`npm run lint` 检查代码。`node --test scripts/*.test.mjs` 检查分类、媒体、排序、Markdown 和公式。`npm run build` 校验内容、检查类型并为各页面生成静态入口，方便在 GitHub Pages 直接打开详情链接。`npm run preview` 在本地查看构建结果。若校验失败，查看输出中的字段和文件名，修正后重新构建。
 
 ## 素材
 
