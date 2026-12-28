@@ -21,6 +21,7 @@ export type Work = {
   windowsZip?: string
   repo?: string
   docs?: string
+  docsEn?: string
   url?: string
   tags?: string[]
 }

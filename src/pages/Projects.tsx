@@ -39,9 +39,10 @@ function Project({ work }: { work: Work }) {
             {type === 'game' && <Gamepad2 size={18} />}
             {type === 'game' ? t('在线试玩', 'Play online')
               : type === 'music' ? t('在线收听', 'Listen online')
+              : windowsZip && url.endsWith('/releases') ? t('其他平台和版本', 'Other platforms and releases')
               : url.endsWith('/releases') ? t('下载版本', 'Releases') : t('访问项目', 'Visit site')}
             <ArrowUpRight size={17} /></a>}
-          {docs && <a className={'button' + (!windowsZip && !url ? ' solid' : '')} href={docs} target="_blank" rel="noreferrer">
+          {docs && <a className={'button' + (!windowsZip && !url ? ' solid' : '')} href={t(docs, work.docsEn)} target="_blank" rel="noreferrer">
             <BookOpen size={17} />{t('项目文档', 'Docs')}<ArrowUpRight size={17} /></a>}
           {repo && <a className={'button' + (!windowsZip && !url && !docs ? ' solid' : '')} href={repo} target="_blank" rel="noreferrer">
             <GitHub />{t('查看源码', 'View source')}<ArrowUpRight size={17} /></a>}

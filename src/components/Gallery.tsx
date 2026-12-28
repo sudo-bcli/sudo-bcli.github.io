@@ -25,15 +25,13 @@ export default function Gallery({ items, category }: { items: Work[]; category: 
             <span className={'badge ' + type}><CategoryIcon type={type} />{t(...labels[type])}</span>
           </div>
           <div className="caption">
-            <div className="card-heading">
-              <h3>
-                <Link to={'/' + type + '/' + id} state={{ origin: location.pathname }}>
-                  {t(title, titleEn)}<ArrowUpRight size={20} aria-hidden />
-                </Link>
-              </h3>
-              {windowsZip && <WindowsDownload href={windowsZip} title={t(title, titleEn)} compact />}
-            </div>
+            <h3>
+              <Link to={'/' + type + '/' + id} state={{ origin: location.pathname }}>
+                {t(title, titleEn)}<ArrowUpRight size={20} aria-hidden />
+              </Link>
+            </h3>
             <p>{t(summary, summaryEn)}</p>
+            {windowsZip && <WindowsDownload href={windowsZip} title={t(title, titleEn)} compact />}
           </div>
         </article>
       ))}

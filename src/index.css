@@ -302,7 +302,8 @@ nav a.active::after { content: ''; position: absolute; height: 3px; width: 20px;
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 24px; }
 .card {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   background: var(--panel);
   border-radius: 15px;
   overflow: hidden;
@@ -331,17 +332,16 @@ nav a.active::after { content: ''; position: absolute; height: 3px; width: 20px;
 .software svg { color: #87e4e7; }
 .game svg { color: #ffb78b; }
 .music svg { color: #d5adff; }
-.caption { padding: 17px 20px 21px; }
-.card-heading { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.caption h3 { flex: 1 1 auto; font-size: 21px; font-weight: 650; overflow-wrap: anywhere; }
+.caption { padding: 17px 20px 21px; display: flex; flex-direction: column; flex: 1; }
+.caption h3 { font-size: 21px; font-weight: 650; overflow-wrap: anywhere; }
 .caption h3 a { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
 .caption h3 a::after { content: ''; position: absolute; inset: 0; }
 .card:hover h3 a { color: var(--peach); }
-.card-heading:has(.windows-download) h3 a { justify-content: flex-start; }
-.card .windows-download { position: relative; padding-inline: 11px; height: 34px; font-size: 13px; gap: 6px; }
+.card .windows-download { position: relative; margin-top: auto; padding-inline: 13px; height: 36px; font-size: 13px; gap: 7px; }
 .caption h3 svg { color: #b7bacf; flex-shrink: 0; }
 .card:hover svg.lucide-arrow-up-right { color: var(--peach); }
 .caption p { margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+.caption p:has(+ .windows-download) { margin-bottom: 14px; }
 
 /* Content pages */
 .inner { background: radial-gradient(ellipse at 80% 0%, #1b1b3b, transparent 58%); }
@@ -361,7 +361,8 @@ nav a.active::after { content: ''; position: absolute; height: 3px; width: 20px;
 .subpage .actions, .prose .button { margin-top: 30px; }
 .project .actions:has(.windows-download) { max-width: 360px; gap: 12px; }
 .project .actions:has(.windows-download) .button { flex: 1 1 auto; padding-inline: 10px; gap: 6px; }
-.project .actions .button.windows-download { flex-basis: 100%; }
+.project .actions .button.windows-download,
+.project .actions .windows-download + a[href$="/releases"] { flex-basis: 100%; }
 .prose .actions .button { margin: 0; }
 .prose { max-width: 754px; margin-inline: auto; }
 .prose > p { font-size: 17px; margin-top: 18px; }

@@ -93,6 +93,7 @@ content:
       - { name: windowsZip, label: Windows x64 便携版 ZIP 下载地址, component: link }
       - { name: repo, label: 代码仓库链接, component: link }
       - { name: docs, label: 项目文档链接, component: link }
+      - { name: docsEn, label: 项目文档链接（英文）, component: link }
       - { name: tags, label: 标签, type: string, list: true }
       - { name: homeOrder, component: homeOrder }
 

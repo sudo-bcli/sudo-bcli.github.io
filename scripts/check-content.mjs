@@ -12,7 +12,7 @@ function fields(record, path, required, optional = []) {
     const value = record[key]
     if (optional.includes(key) && (value == null || value === '')) continue
     if (typeof value !== 'string' || !value.trim()) fail(`${path}.${key}`, '请填写非空文本')
-    if (['github', 'contact', 'repo', 'docs', 'url', 'windowsZip', 'code', 'cover', 'image', 'audio', 'audio8bit', 'pdf'].includes(key)) {
+    if (['github', 'contact', 'repo', 'docs', 'docsEn', 'url', 'windowsZip', 'code', 'cover', 'image', 'audio', 'audio8bit', 'pdf'].includes(key)) {
       checkLink(value, key, `${path}.${key}`)
     }
   }
@@ -47,7 +47,8 @@ for (const [type, entries] of Object.entries(workLists)) {
   entries.forEach((work, i) => {
     const path = type + '.json[' + i + ']'
     fields(work, path, ['id', 'title', 'summary', 'description', 'cover'],
-      ['titleEn', 'summaryEn', 'descriptionEn', 'image', 'audio', 'audio8bit', 'artist', 'repo', 'docs', 'url', 'windowsZip'])
+      ['titleEn', 'summaryEn', 'descriptionEn', 'image', 'audio', 'audio8bit', 'artist', 'repo', 'docs', 'docsEn', 'url', 'windowsZip'])
+    if (work.docsEn && !work.docs) fail(path + '.docsEn', '请先填写默认文档链接')
     if (work.windowsZip && !new URL(work.windowsZip).pathname.toLowerCase().endsWith('.zip')) {
       fail(path + '.windowsZip', '请填写 Windows x64 便携版的 ZIP 直链')
     }
