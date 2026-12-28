@@ -1,5 +1,23 @@
 [
   {
+    "title": "BuildBay",
+    "id": "build-bay",
+    "summary": "随时切换 Blender、Krita 和 Godot 的版本。",
+    "summaryEn": "Switch between versions of Blender, Krita and Godot.",
+    "description": "旧项目还得用旧版 Godot，新项目又想试试刚发布的功能？在 BuildBay 里选好版本，点一下就能启动。有新版时，软件名旁会亮起橙色提示，什么时候切换由你决定。\n\n可以直接从官网下载，Windows 用户也可以选择 Scoop。想把自己做的游戏加进来，导入一份 JSON 配置就行。还可以用 JavaScript 读取自己的版本列表。",
+    "descriptionEn": "Need an older version of Godot for one project and the latest features for another? Pick a version in BuildBay and click Launch. An orange badge lets you know when a new release is available. You decide when to switch.\n\nDownload directly from the official sites or use Scoop on Windows. Import a JSON file to add your own game, or write a little JavaScript to read releases from your own feed.",
+    "cover": "/media/build-bay.webp",
+    "image": "/media/build-bay-versions.webp",
+    "repo": "https://github.com/sudo-bcli/build-bay",
+    "docs": "https://github.com/sudo-bcli/build-bay/blob/main/README.md",
+    "tags": [
+      "Rust",
+      "Tauri",
+      "React"
+    ],
+    "homeOrder": 5
+  },
+  {
     "title": "Ref Raven",
     "id": "ref-raven",
     "summary": "把图片和 3D 模型悬在画布上，调好角度就能描。",
