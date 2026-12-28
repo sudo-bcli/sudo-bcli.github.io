@@ -90,6 +90,7 @@ content:
       - { name: cover, label: 封面, component: picture, required: true }
       - { name: image, label: 详情截图, component: picture }
       - { name: url, label: 项目或试玩链接, component: link }
+      - { name: windowsZip, label: Windows x64 便携版 ZIP 下载地址, component: link }
       - { name: repo, label: 代码仓库链接, component: link }
       - { name: docs, label: 项目文档链接, component: link }
       - { name: tags, label: 标签, type: string, list: true }

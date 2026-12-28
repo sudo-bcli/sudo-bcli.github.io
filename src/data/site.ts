@@ -18,6 +18,7 @@ export type Work = {
   audio?: string
   audio8bit?: string
   artist?: string
+  windowsZip?: string
   repo?: string
   docs?: string
   url?: string

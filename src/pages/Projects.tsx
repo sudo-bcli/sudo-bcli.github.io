@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight, BookOpen, Gamepad2 } from 'lucide-react'
 import Comments from '../components/Comments'
 import Gallery from '../components/Gallery'
+import WindowsDownload from '../components/WindowsDownload'
 import { CategoryIcon, GitHub, Sparkles } from '../components/Icons'
 import Player from '../components/Player'
 import MusicStage from '../components/MusicStage'
@@ -17,7 +18,7 @@ export function NotFound() {
 function Project({ work }: { work: Work }) {
   const t = useText()
   const title = t(work.title, work.titleEn)
-  const { type, description, descriptionEn, cover, image, repo, docs, url } = work
+  const { type, description, descriptionEn, cover, image, repo, docs, url, windowsZip } = work
   const music = type === 'music'
   const tags = work.audio8bit ? work.tags?.filter(tag => tag !== 'Piano' && tag !== '8-bit') : work.tags
   return (
@@ -33,15 +34,16 @@ function Project({ work }: { work: Work }) {
         <p>{t(description, descriptionEn)}</p>
         {!music && work.audio && <Player key={work.audio} track={work} />}
         <div className="actions">
-          {url && <a className="button solid" href={url} target="_blank" rel="noreferrer">
+          {windowsZip && <WindowsDownload href={windowsZip} title={title} />}
+          {url && <a className={'button' + (!windowsZip ? ' solid' : '')} href={url} target="_blank" rel="noreferrer">
             {type === 'game' && <Gamepad2 size={18} />}
             {type === 'game' ? t('在线试玩', 'Play online')
               : type === 'music' ? t('在线收听', 'Listen online')
               : url.endsWith('/releases') ? t('下载版本', 'Releases') : t('访问项目', 'Visit site')}
             <ArrowUpRight size={17} /></a>}
-          {docs && <a className={'button' + (!url ? ' solid' : '')} href={docs} target="_blank" rel="noreferrer">
+          {docs && <a className={'button' + (!windowsZip && !url ? ' solid' : '')} href={docs} target="_blank" rel="noreferrer">
             <BookOpen size={17} />{t('项目文档', 'Docs')}<ArrowUpRight size={17} /></a>}
-          {repo && <a className={'button' + (!url && !docs ? ' solid' : '')} href={repo} target="_blank" rel="noreferrer">
+          {repo && <a className={'button' + (!windowsZip && !url && !docs ? ' solid' : '')} href={repo} target="_blank" rel="noreferrer">
             <GitHub />{t('查看源码', 'View source')}<ArrowUpRight size={17} /></a>}
         </div>
       </div>
