@@ -107,6 +107,39 @@ content:
       collapsible: { collapsed: true, summary: "{index}. {title}" }
     fields: *projectFields
 
+  - name: shaders
+    label: Shader
+    icon: Code
+    type: file
+    path: public/shaders.json
+    operations: { delete: false }
+    list:
+      collapsible: { collapsed: true, summary: "{index}. {title}" }
+    fields:
+      - { name: title, label: 作品名, type: string, required: true }
+      - name: id
+        label: 作品标识
+        type: string
+        required: true
+        description: 例如 water-ripple。每个 Shader 使用不同的标识，发布后请保留原标识，避免分享链接失效。
+        pattern:
+          regex: '^(?!(?:silk|sunset|caustics|pixels|untitled)$)[a-z0-9]+(-[a-z0-9]+)*$'
+          message: 请使用小写英文字母或数字，单词之间可用短横线。silk、sunset、caustics、pixels 和 untitled 为保留标识。
+      - name: code
+        label: Godot 着色器源码
+        type: code
+        required: true
+        description: '先在 [Shader Shark](https://sudo-bcli.github.io/shader-shark/) 中测试，再粘贴包含 shader_type canvas_item; 的完整源码。保存后源码会公开。'
+      - { name: description, label: 作品简介, type: text }
+      - { name: cover, label: 封面, component: picture }
+      - name: texture
+        label: 输入纹理
+        type: image
+        options: { media: images, extensions: [png, jpg, jpeg], maxsize: 12MB }
+        description: 可选。着色器通过 TEXTURE 读取这张图片，留空时使用纯白纹理。
+      - { name: tags, label: 标签, type: string, list: true }
+      - { name: date, label: 发布日期, type: date, options: { format: yyyy-MM-dd } }
+
   - name: music
     label: 音乐
     icon: MusicNote01

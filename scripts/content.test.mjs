@@ -34,6 +34,23 @@ test('CMS entries edit separate files and cover the stored fields', () => {
   }
 })
 
+test('Shader Shark edits a public list of canvas_item source files', () => {
+  const section = sections.shaders
+  assert.equal(section.type, 'file')
+  assert.equal(section.path, 'public/shaders.json')
+  assert.ok(section.list)
+  assert.ok(Array.isArray(JSON.parse(readFileSync(section.path, 'utf8'))))
+  for (const key of ['title', 'id', 'code']) assert.equal(field('shaders', key).required, true)
+  assert.equal(field('shaders', 'code').type, 'code')
+  const id = new RegExp(field('shaders', 'id').pattern.regex)
+  assert.match('water-ripple', id)
+  for (const reserved of ['silk', 'sunset', 'caustics', 'pixels', 'untitled']) assert.doesNotMatch(reserved, id)
+  for (const key of ['cover', 'texture']) assert.equal(field('shaders', key).options.media, 'images')
+  assert.deepEqual(field('shaders', 'texture').options.extensions, ['png', 'jpg', 'jpeg'])
+  assert.equal(field('shaders', 'tags').list, true)
+  assert.equal(field('shaders', 'date').options.format, 'yyyy-MM-dd')
+})
+
 test('media pickers use the matching library without changing public paths', () => {
   const media = Object.fromEntries(config.media.map(item => [item.name, item]))
   for (const library of Object.values(media)) {

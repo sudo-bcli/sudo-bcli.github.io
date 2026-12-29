@@ -20,6 +20,23 @@
     "homeOrder": 1
   },
   {
+    "title": "Shader Shark",
+    "id": "shader-shark",
+    "summary": "在浏览器里写 Godot 着色器，边改边看效果。",
+    "summaryEn": "Write Godot shaders in the browser and see changes as you type.",
+    "description": "想试试水波纹怎么写？打开作品库，选一段着色器代码，在左边改几行，右边就会显示效果。也可以导入自己的 .gdshader 文件，换一张图片当纹理，拖动滑块调速度和颜色。\n\n预览使用 Godot 4.8 Web，支持 2D canvas_item 着色器。写错时会标出行号，画面保留上一次编译成功的效果。改好的代码可以导出，放回自己的 Godot 项目。",
+    "descriptionEn": "Curious how ripples work? Pick a shader in the library and edit the code on the left to see the effect on the right. You can also open your own .gdshader file, load a texture and adjust uniforms in the preview.\n\nGodot 4.8 Web renders 2D canvas_item shaders. If a shader fails to compile, the editor highlights the line and keeps the last working preview. Export the code to use it in your Godot project.",
+    "cover": "/media/shader-shark.webp",
+    "repo": "https://github.com/sudo-bcli/shader-shark",
+    "url": "https://sudo-bcli.github.io/shader-shark/",
+    "tags": [
+      "Godot",
+      "Shader",
+      "WebGL"
+    ],
+    "homeOrder": 2
+  },
+  {
     "title": "Build Bay",
     "id": "build-bay",
     "summary": "随时切换 Blender、Krita 和 Godot 的版本。",

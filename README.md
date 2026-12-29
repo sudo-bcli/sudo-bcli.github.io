@@ -11,6 +11,7 @@
 | [个人资料](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/portfolio) | [profile.json](src/data/content/profile.json) |
 | [游戏](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/game) | [game.json](src/data/content/game.json) |
 | [软件](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/software) | [software.json](src/data/content/software.json) |
+| [Shader](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/shaders) | [shaders.json](public/shaders.json) |
 | [音乐](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/music) | [music.json](src/data/content/music.json) |
 | [论文](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/papers) | [papers.json](src/data/content/papers.json) |
 | [博客](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/collection/blog) | [src/posts](src/posts/) |
@@ -33,6 +34,14 @@
 - 如果文档有独立的英文页面，在 `docsEn` 填入其网址。留空时两种语言都使用 `docs`。
 - 在软件或游戏的 `windowsZip` 填入 Windows x64 便携版 ZIP 的 HTTPS 直链，首页、分类卡片和详情页就会显示下载按钮。发布新版后记得更新直链。
 - `papers.json` 按列表顺序展示论文。每篇填写 `title`、`authors`、`venue`、`year`（文本）和 `url`（论文页面或 DOI 链接）。可选填 `abstract`、`abstractEn`、`pdf` 和 `code`。按希望展示的顺序排列。
+
+## 发布 Shader
+
+1. 在 [Shader Shark](https://sudo-bcli.github.io/shader-shark/) 测试 Godot 2D 着色器，复制完整的 `canvas_item` 源码。浏览器里的草稿和参数调整不会自动发布。
+2. 打开 [Pages CMS 的 Shader 列表](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/shaders)，添加作品，填写作品名、唯一标识并粘贴源码。简介、封面、输入纹理、标签和日期都可选。纹理用 PNG 或 JPEG，建议从本站图片库选择。
+3. 保存后等主页部署完成，再打开 [水波纹示例](https://sudo-bcli.github.io/shader-shark/?id=water-ripple)，把 `water-ripple` 换成自己的标识。「水波纹（示例）」可直接编辑或删除。后续更新同一条记录并保留标识，原链接就能继续使用。
+
+主页的「软件」卡片链接到独立编辑器。Shader Shark 从 [shaders.json](https://sudo-bcli.github.io/shaders.json) 读取公开作品，添加作品时只需更新主页仓库。请避开保留标识 `silk`、`sunset`、`caustics`、`pixels` 和 `untitled`。
 
 ## 写博客和管理评论
 
@@ -70,7 +79,7 @@ npm run dev
 
 ## 素材
 
-Babel Bat 的封面是为本站生成的像素插画。详情图取自 [Babel Bat 使用指南](https://sudo-bcli.github.io/babel-bat/)，对话为示例内容，译文由本机 Qwen 生成。
+Shader Shark 和 Babel Bat 的封面是为本站生成的像素插画。详情图取自 [Babel Bat 使用指南](https://sudo-bcli.github.io/babel-bat/)，对话为示例内容，译文由本机 Qwen 生成。
 
 《夕阳》是从两段弹唱录音整理的钢琴小样，由 bcli 在 Mixcraft 8 Home Studio 中重新编辑。钢琴版和 8-bit 版使用同一份 70 BPM 的谱子，时长均为 94.13 秒。为减少浏览器切换音源时的定位误差，两版均以 44.1 kHz、224 kbps 固定码率导出 MP3（FFmpeg 参数为 `-c:a libmp3lame -b:a 224k -reservoir 0`）。修改乐谱时请同步导出两版，核对起拍、停顿和尾奏。《冒险启程》和《花》也是 bcli 的钢琴作品。三首钢琴试听版都从 OGG 转成 MP3，只做了整体增益调整。《海洋》和《探索小行星带》是用 GarageBand 制作的游戏配乐，试听版调整了响度和结尾淡出。音乐列表按 `works` 中的顺序显示，点击播放另一首会暂停正在播放的曲目。
 

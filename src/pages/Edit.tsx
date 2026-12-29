@@ -1,5 +1,5 @@
 import {
-  AppWindow, ArrowUpRight, BookOpenText, FileText, Gamepad2, Headphones,
+  AppWindow, ArrowUpRight, BookOpenText, CodeXml, FileText, Gamepad2, Headphones,
   Image, Music2, NotebookPen, UserRound,
 } from 'lucide-react'
 import { GitHub } from '../components/Icons'
@@ -12,6 +12,7 @@ const content = [
   ['file/portfolio', '个人资料', 'Profile', UserRound],
   ['file/game', '游戏', 'Games', Gamepad2],
   ['file/software', '软件', 'Software', AppWindow],
+  ['file/shaders', 'Shader', 'Shaders', CodeXml],
   ['file/music', '音乐', 'Music', Music2],
   ['file/papers', '论文', 'Papers', BookOpenText],
   ['collection/blog', '博客', 'Blog', NotebookPen],

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "water-ripple",
+    "title": "水波纹（示例）",
+    "code": "shader_type canvas_item;\n\nuniform float speed : hint_range(0.0, 3.0) = 1.0;\nuniform float frequency : hint_range(10.0, 90.0) = 48.0;\nuniform float strength : hint_range(0.0, 0.04, 0.001) = 0.012;\nuniform vec3 water : source_color = vec3(0.13, 0.75, 0.95);\n\nvoid fragment() {\n    vec2 p = UV - 0.5;\n    p.x *= SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;\n    float r = length(p);\n    float phase = r * frequency - TIME * speed * 4.0;\n\n    // 沿半径偏移采样点，让输入纹理随波纹起伏。\n    float ripple = sin(phase) * exp(-1.8 * r);\n    vec2 uv = UV + p * ripple * strength / max(r, 0.01);\n    vec3 col = texture(TEXTURE, clamp(uv, vec2(0.0), vec2(1.0))).rgb;\n\n    // 没有载入图片时，显示一片由浅入深的水面。\n    if (TEXTURE_PIXEL_SIZE.x == 1.0) {\n        col = mix(vec3(0.015, 0.04, 0.22), water, exp(-2.0 * r));\n    }\n    float light = pow(max(cos(phase), 0.0), 6.0);\n    col += water * (16.0 * strength * ripple + 0.5 * light * exp(-2.2 * r));\n    COLOR = vec4(col, 1.0);\n}",
+    "description": "调节波纹速度和疏密，或在「纹理」中放入一张图片。",
+    "cover": "/media/shader-shark.webp",
+    "tags": [
+      "2D",
+      "UV"
+    ]
+  }
+]
