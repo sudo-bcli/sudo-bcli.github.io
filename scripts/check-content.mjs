@@ -82,7 +82,7 @@ if (!Array.isArray(shaders)) fail(shaderFile, '必须是数组，暂无 Shader �
 const shaderIds = new Set(['silk', 'sunset', 'caustics', 'pixels', 'untitled'])
 shaders.forEach((shader, i) => {
   const path = shaderFile + '[' + i + ']'
-  fields(shader, path, ['id', 'title'], ['description', 'cover', 'texture', 'date'])
+  fields(shader, path, ['id', 'title'], ['titleEn', 'description', 'descriptionEn', 'cover', 'texture', 'date'])
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(shader.id)) fail(path + '.id', '请用小写字母、数字和单个连字符，如 water-ripple')
   if (shaderIds.has(shader.id)) fail(path + '.id', 'Shader 标识重复或已被保留 ' + shader.id)
   shaderIds.add(shader.id)

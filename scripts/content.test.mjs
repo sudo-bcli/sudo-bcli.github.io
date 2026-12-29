@@ -42,6 +42,11 @@ test('Shader Shark edits a public list of canvas_item source files', () => {
   assert.ok(Array.isArray(JSON.parse(readFileSync(section.path, 'utf8'))))
   for (const key of ['title', 'id', 'code']) assert.equal(field('shaders', key).required, true)
   assert.equal(field('shaders', 'code').type, 'code')
+  for (const key of ['title', 'description']) {
+    const translated = field('shaders', key + 'En')
+    assert.equal(translated.type, field('shaders', key).type)
+    assert.ok(!translated.required)
+  }
   const id = new RegExp(field('shaders', 'id').pattern.regex)
   assert.match('water-ripple', id)
   for (const reserved of ['silk', 'sunset', 'caustics', 'pixels', 'untitled']) assert.doesNotMatch(reserved, id)

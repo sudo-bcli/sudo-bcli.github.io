@@ -117,6 +117,7 @@ content:
       collapsible: { collapsed: true, summary: "{index}. {title}" }
     fields:
       - { name: title, label: 作品名, type: string, required: true }
+      - { name: titleEn, label: 作品名（英文）, type: string }
       - name: id
         label: 作品标识
         type: string
@@ -131,6 +132,7 @@ content:
         required: true
         description: '先在 [Shader Shark](https://sudo-bcli.github.io/shader-shark/) 中测试，再粘贴包含 shader_type canvas_item; 的完整源码。保存后源码会公开。'
       - { name: description, label: 作品简介, type: text }
+      - { name: descriptionEn, label: 作品简介（英文）, type: text }
       - { name: cover, label: 封面, component: picture }
       - name: texture
         label: 输入纹理

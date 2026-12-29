@@ -41,6 +41,8 @@
 2. 打开 [Pages CMS 的 Shader 列表](https://app.pagescms.org/github/sudo-bcli/sudo-bcli.github.io/source/file/shaders)，添加作品，填写作品名、唯一标识并粘贴源码。简介、封面、输入纹理、标签和日期都可选。纹理用 PNG 或 JPEG，建议从本站图片库选择。
 3. 保存后等主页部署完成，再打开 [水波纹示例](https://sudo-bcli.github.io/shader-shark/?id=water-ripple)，把 `water-ripple` 换成自己的标识。「水波纹（示例）」可直接编辑或删除。后续更新同一条记录并保留标识，原链接就能继续使用。
 
+英文作品名和简介可分别填写，英文界面会对留空的字段沿用中文。切换语言不会修改着色器源码。
+
 主页的「软件」卡片链接到独立编辑器。Shader Shark 从 [shaders.json](https://sudo-bcli.github.io/shaders.json) 读取公开作品，添加作品时只需更新主页仓库。请避开保留标识 `silk`、`sunset`、`caustics`、`pixels` 和 `untitled`。
 
 ## 写博客和管理评论
