@@ -1,5 +1,25 @@
 [
   {
+    "title": "Babel Bat",
+    "id": "babel-bat",
+    "summary": "在 Discord 里读中文译文，用中文写外语回复。",
+    "summaryEn": "Read and reply in your own language on Discord.",
+    "description": "朋友用印尼语约你晚上玩游戏，工作频道里大家说英语？在 Chrome 打开 Discord 网页版，Babel Bat 会把译文放在原文下方。每个频道和私聊都能记住各自的回复语言。\n\n在原来的输入框里写中文，按一次 Enter 就能看到译文。想调整语气，直接改完再按 Enter 发送。也可以打开「直接发送」，一次回车完成翻译和发送。\n\n翻译交给自己电脑上的 Ollama，需先下载一个支持多种语言的本地模型，例如 Qwen。Windows 用户解压 ZIP 后，按文档启动 Ollama，再用 Chrome 加载 dist 文件夹。",
+    "descriptionEn": "An Indonesian friend asks about game night while your team chats in English. Open Discord in Chrome and read a translation below each message. Babel Bat remembers the reply language for each channel and DM.\n\nWrite in the usual message box. Press Enter once to translate, edit the wording, then press Enter again to send. Turn on Send directly to translate and send in one step.\n\nTranslations run on your computer with Ollama and a local multilingual model such as Qwen. On Windows, extract the ZIP, follow the guide to start Ollama, then load the dist folder in Chrome.",
+    "cover": "/media/babel-bat.webp",
+    "image": "/media/babel-bat-chat.png",
+    "repo": "https://github.com/sudo-bcli/babel-bat",
+    "url": "https://sudo-bcli.github.io/babel-bat/download/Babel-Bat-Windows.zip",
+    "docs": "https://sudo-bcli.github.io/babel-bat/",
+    "docsEn": "https://sudo-bcli.github.io/babel-bat/en/",
+    "tags": [
+      "Chrome",
+      "TypeScript",
+      "Ollama"
+    ],
+    "homeOrder": 1
+  },
+  {
     "title": "Build Bay",
     "id": "build-bay",
     "summary": "随时切换 Blender、Krita 和 Godot 的版本。",

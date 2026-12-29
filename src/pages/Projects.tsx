@@ -39,6 +39,7 @@ function Project({ work }: { work: Work }) {
             {type === 'game' && <Gamepad2 size={18} />}
             {type === 'game' ? t('在线试玩', 'Play online')
               : type === 'music' ? t('在线收听', 'Listen online')
+              : url.endsWith('-Windows.zip') ? t('下载 Windows ZIP', 'Download Windows ZIP')
               : windowsZip && url.endsWith('/releases') ? t('其他平台和版本', 'Other platforms and releases')
               : url.endsWith('/releases') ? t('下载版本', 'Releases') : t('访问项目', 'Visit site')}
             <ArrowUpRight size={17} /></a>}
